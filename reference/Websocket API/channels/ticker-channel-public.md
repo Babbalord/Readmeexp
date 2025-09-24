@@ -11,116 +11,325 @@ next:
   description: ''
 ---
 Clients can subscribe to an instrument's ticker updates with the `ticker` channel. At this point of development, ticker updates are sent on every update and are not conflated into intervals.
-[block:api-header]
-{
-  "title": "Subscription Channel"
-}
-[/block]
+
+## Subscription Channel
+
 The orderbook channel can be subscribed with `ticker:<ASSET>:OPTION`.
 
 Example:
-[block:code]
-{
-  "codes": [
-    {
-      "code": "{\"op\":\"subscribe\", \"data\": [\"ticker:ETH:OPTION\"]}",
-      "language": "json"
-    }
-  ]
-}
-[/block]
 
-[block:callout]
-{
-  "type": "info",
-  "title": "Per-instrument ticker subscription support",
-  "body": "Currently, we only support per-asset subscription for tickers. Per-instrument tickers are in the works."
-}
-[/block]
----
-[block:api-header]
-{
-  "title": "Subscription Messages"
-}
-[/block]
+```json
+{"op":"subscribe", "data": ["ticker:ETH:OPTION"]}
+```
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "Property",
-    "h-1": "Type",
-    "h-2": "Description",
-    "0-0": "channel",
-    "0-1": "String",
-    "0-2": "Channel subscribed, e.g. \"ticker:ETH:OPTION\"",
-    "1-0": "data.timestamp",
-    "1-1": "String",
-    "1-2": "Last updated Unix timestamp of a ticker, in nanoseconds",
-    "2-0": "data.tickers.instrument",
-    "2-1": "String",
-    "2-2": "Instrument name",
-    "3-0": "data.tickers.instrument_id",
-    "3-1": "Integer",
-    "3-2": "Instrument ID",
-    "4-0": "data.tickers.mark",
-    "5-0": "data.tickers.bid",
-    "6-0": "data.tickers.ask",
-    "4-1": "Ticker",
-    "5-1": "Ticker",
-    "6-1": "Ticker",
-    "4-2": "Ticker object for the mark price",
-    "5-2": "Ticker object for the top bid",
-    "6-2": "Ticker object for the top ask"
-  },
-  "cols": 3,
-  "rows": 7
-}
-[/block]
+> 📘 Per-instrument ticker subscription support
+>
+> Currently, we only support per-asset subscription for tickers. Per-instrument tickers are in the works.
+
+***
+
+## Subscription Messages
+
+<Table align={["left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Property
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        channel
+      </td>
+
+      <td>
+        String
+      </td>
+
+      <td>
+        Channel subscribed, e.g. "ticker:ETH:OPTION"
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        data.timestamp
+      </td>
+
+      <td>
+        String
+      </td>
+
+      <td>
+        Last updated Unix timestamp of a ticker, in nanoseconds
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        data.tickers.instrument
+      </td>
+
+      <td>
+        String
+      </td>
+
+      <td>
+        Instrument name
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        data.tickers.instrument\_id
+      </td>
+
+      <td>
+        Integer
+      </td>
+
+      <td>
+        Instrument ID
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        data.tickers.mark
+      </td>
+
+      <td>
+        Ticker
+      </td>
+
+      <td>
+        Ticker object for the mark price
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        data.tickers.bid
+      </td>
+
+      <td>
+        Ticker
+      </td>
+
+      <td>
+        Ticker object for the top bid
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        data.tickers.ask
+      </td>
+
+      <td>
+        Ticker
+      </td>
+
+      <td>
+        Ticker object for the top ask
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 ### Ticker
-[block:parameters]
-{
-  "data": {
-    "h-0": "Property",
-    "h-1": "Type",
-    "h-2": "Description",
-    "0-0": "price",
-    "1-0": "size",
-    "1-1": "String (Optional)",
-    "2-0": "greeks.iv",
-    "3-0": "greeks.delta",
-    "4-0": "greeks.theta",
-    "5-0": "greeks.gamma",
-    "6-0": "greeks.rho",
-    "7-0": "greeks.vega",
-    "2-2": "Implied volatility of the mark price or price level",
-    "2-1": "String",
-    "3-1": "String",
-    "4-1": "String",
-    "5-1": "String",
-    "6-1": "String",
-    "7-1": "String",
-    "3-2": "Delta of the option at the price",
-    "4-2": "Theta of the option at the price",
-    "5-2": "Gamma of the option at the price",
-    "6-2": "Rho of the option at the price",
-    "7-2": "Vega of the option at the price",
-    "1-2": "Size of the order. Does not exist for mark price.",
-    "0-1": "String",
-    "0-2": "Price"
-  },
-  "cols": 3,
-  "rows": 8
-}
-[/block]
+
+<Table align={["left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Property
+      </th>
+
+      <th>
+        Type
+      </th>
+
+      <th>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        price
+      </td>
+
+      <td>
+        String
+      </td>
+
+      <td>
+        Price
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        size
+      </td>
+
+      <td>
+        String (Optional)
+      </td>
+
+      <td>
+        Size of the order. Does not exist for mark price.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        greeks.iv
+      </td>
+
+      <td>
+        String
+      </td>
+
+      <td>
+        Implied volatility of the mark price or price level
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        greeks.delta
+      </td>
+
+      <td>
+        String
+      </td>
+
+      <td>
+        Delta of the option at the price
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        greeks.theta
+      </td>
+
+      <td>
+        String
+      </td>
+
+      <td>
+        Theta of the option at the price
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        greeks.gamma
+      </td>
+
+      <td>
+        String
+      </td>
+
+      <td>
+        Gamma of the option at the price
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        greeks.rho
+      </td>
+
+      <td>
+        String
+      </td>
+
+      <td>
+        Rho of the option at the price
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        greeks.vega
+      </td>
+
+      <td>
+        String
+      </td>
+
+      <td>
+        Vega of the option at the price
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
 Example:
-[block:code]
+
+```json
 {
-  "codes": [
-    {
-      "code": "{\n    \"channel\": \"ticker:ETH:OPTION\",\n    \"data\": {\n        \"timestamp\": \"1673436965238291661\",\n        \"tickers\": [\n            {\n                \"instrument\": \"ETH-31MAR23-1350-C\",\n                \"instrument_id\": 165,\n                \"mark\": {\n                    \"price\": \"140.007862\",\n                    \"greeks\": {\n                        \"delta\": \"0.540531375408708\",\n                        \"theta\": \"-0.9224266733203602\",\n                        \"gamma\": \"0.0010828257944813621\",\n                        \"rho\": \"1.2586305929021393\",\n                        \"vega\": \"2.466304065911212\",\n                        \"iv\": \"0.5898161402416873\"\n                    }\n                },\n                \"bid\": {\n                    \"price\": \"2\",\n                    \"greeks\": {\n                        \"delta\": \"0.2159147503564693\",\n                        \"theta\": \"-0.03033364841496897\",\n                        \"gamma\": \"0.017935537671398397\",\n                        \"rho\": \"0.6193026765188775\",\n                        \"vega\": \"2.466304065911212\",\n                        \"iv\": \"0.026280592178461275\"\n                    },\n                    \"size\": \"10\"\n                },\n                \"ask\": {\n                    \"price\": \"10\",\n                    \"greeks\": {\n                        \"delta\": \"0.3756922766741976\",\n                        \"theta\": \"-0.09391922572782523\",\n                        \"gamma\": \"0.009719490995099413\",\n                        \"rho\": \"1.063503444637495\",\n                        \"vega\": \"2.466304065911212\",\n                        \"iv\": \"0.06281820373274899\"\n                    },\n                    \"size\": \"1\"\n                }\n            }\n        ]\n    }\n}",
-      "language": "json"
+    "channel": "ticker:ETH:OPTION",
+    "data": {
+        "timestamp": "1673436965238291661",
+        "tickers": [
+            {
+                "instrument": "ETH-31MAR23-1350-C",
+                "instrument_id": 165,
+                "mark": {
+                    "price": "140.007862",
+                    "greeks": {
+                        "delta": "0.540531375408708",
+                        "theta": "-0.9224266733203602",
+                        "gamma": "0.0010828257944813621",
+                        "rho": "1.2586305929021393",
+                        "vega": "2.466304065911212",
+                        "iv": "0.5898161402416873"
+                    }
+                },
+                "bid": {
+                    "price": "2",
+                    "greeks": {
+                        "delta": "0.2159147503564693",
+                        "theta": "-0.03033364841496897",
+                        "gamma": "0.017935537671398397",
+                        "rho": "0.6193026765188775",
+                        "vega": "2.466304065911212",
+                        "iv": "0.026280592178461275"
+                    },
+                    "size": "10"
+                },
+                "ask": {
+                    "price": "10",
+                    "greeks": {
+                        "delta": "0.3756922766741976",
+                        "theta": "-0.09391922572782523",
+                        "gamma": "0.009719490995099413",
+                        "rho": "1.063503444637495",
+                        "vega": "2.466304065911212",
+                        "iv": "0.06281820373274899"
+                    },
+                    "size": "1"
+                }
+            }
+        ]
     }
-  ]
 }
-[/block]
+```
