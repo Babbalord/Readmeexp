@@ -10,23 +10,18 @@ metadata:
 next:
   description: ''
 ---
-[block:api-header]
-{
-  "title": "Request Format"
-}
-[/block]
----
+## Request Format
+
+***
+
 * `op`: Operation type, for example `subscribe`, `unsubscribe`, or `ping`
 * `data` (optional): Parameters specific to an operation
 * `id` (optional): The request ID, an arbitrary integer passed to link requests with responses
 
+## Response Format
 
-[block:api-header]
-{
-  "title": "Response Format"
-}
-[/block]
----
+***
+
 * `data`: The JSON payload of the response or the channel message
 * `error` (optional): The error message returned if an error occurred
 * `id` (optional): The ID of the corresponding request, if it is provided
