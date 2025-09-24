@@ -11,5 +11,6 @@ next:
   description: ''
 ---
 **REST API Endpoints:**
-* Mainnet: https://api.aevo.xyz
-* Testnet: https://api-testnet.aevo.xyz
+
+* Mainnet: [https://api.aevo.xyz](https://api.aevo.xyz)
+* Testnet: [https://api-testnet.aevo.xyz](https://api-testnet.aevo.xyz)
