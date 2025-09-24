@@ -1,3 +1,4 @@
 - publish-channel
 - publish-ping
 - subscribe
+- subscribe-orderbook-throttled
