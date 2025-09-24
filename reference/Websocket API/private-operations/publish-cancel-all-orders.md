@@ -17,24 +17,41 @@ next:
 ---
 <span class="ws-small-font">**REQUEST**</span>
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "",
-    "0-0": "**id** <span class=\"ws-data-type ws-small-font\">integer</span>  \nRequest ID, an arbitrary integer to link requests with responses. Eg. `1`",
-    "1-0": "**op** <span class=\"ws-data-type ws-small-font\">string</span>  <span class=\"ws-required-tag ws-small-font\">required</span>  \nOperation code: `cancel_all_orders`",
-    "2-0": "<span class=\"ws-small-font\">data.</span>**instrument_type** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">optional</span>  \nInstrument Type: Eg. `OPTION` or `PERPETUAL`"
-  },
-  "cols": 1,
-  "rows": 3,
-  "align": [
-    "left"
-  ]
-}
-[/block]
+<Table align={["left"]}>
+  <thead>
+    <tr>
+      <th>
+
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        * \*id\*\* <span class="ws-data-type ws-small-font">integer</span>
+          Request ID, an arbitrary integer to link requests with responses. Eg. `1`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*op\*\* <span class="ws-data-type ws-small-font">string</span>  <span class="ws-required-tag ws-small-font">required</span>
+          Operation code: `cancel_all_orders`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**instrument\_type** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">optional</span>
+        Instrument Type: Eg. `OPTION` or `PERPETUAL`
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 <details>
-<summary>Example</summary>
+  <summary>Example</summary>
 
 ```json
 {
@@ -46,31 +63,46 @@ next:
 }
 ```
 
-
-
 </details>
-<br>
+<br />
 
 <span class="ws-small-font">**RESPONSE**</span>
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "",
-    "0-0": "**id** <span class=\"ws-data-type ws-small-font\">integer</span>  \nResponse ID, an arbitrary integer to link requests with responses. Eg. `1`",
-    "1-0": "<span class=\"ws-small-font\">data.</span>**success** <span class=\"ws-data-type ws-small-font\">boolean</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nTrue if cancel is successful.",
-    "2-0": "<span class=\"ws-small-font\">data.</span>**order_ids** <span class=\"ws-data-type ws-small-font\">array of strings</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nReturns a list of order ids that were successfully cancelled."
-  },
-  "cols": 1,
-  "rows": 3,
-  "align": [
-    "left"
-  ]
-}
-[/block]
+<Table align={["left"]}>
+  <thead>
+    <tr>
+      <th>
+
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        * \*id\*\* <span class="ws-data-type ws-small-font">integer</span>
+          Response ID, an arbitrary integer to link requests with responses. Eg. `1`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**success** <span class="ws-data-type ws-small-font">boolean</span> <span class="ws-required-tag ws-small-font">required</span>
+        True if cancel is successful.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**order\_ids** <span class="ws-data-type ws-small-font">array of strings</span> <span class="ws-required-tag ws-small-font">required</span>
+        Returns a list of order ids that were successfully cancelled.
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 <details>
-<summary>Example</summary>
+  <summary>Example</summary>
 
 ```json
 {
@@ -85,7 +117,5 @@ next:
 }
 ```
 
-
-
 </details>
-<br>
+<br />
