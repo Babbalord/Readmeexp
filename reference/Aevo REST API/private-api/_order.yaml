@@ -10,3 +10,4 @@
 - deleteordersorderid
 - postordersorderid
 - deleteordersall
+- getorderhistory
