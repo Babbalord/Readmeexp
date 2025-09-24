@@ -28,3 +28,4 @@
 - getstrategiesaccount
 - getstrategiesaccounthistory
 - poststrategystrategyaddressinitiatewithdraw
+- posttransfer
