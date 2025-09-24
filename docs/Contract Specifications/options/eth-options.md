@@ -10,28 +10,100 @@ metadata:
 next:
   description: ''
 ---
-## Contract Specifications 
-[block:parameters]
-{
-  "data": {
-    "1-0": "Underlying Asset",
-    "1-1": "Aevo ETH Index",
-    "3-0": "Tick Size",
-    "3-1": "$0.05",
-    "0-0": "Contract Type",
-    "0-1": "ETH Call and Put Options",
-    "5-0": "Minimum Order Size",
-    "2-0": "Settlement Asset",
-    "2-1": "USDC",
-    "4-0": "Expiration Date",
-    "4-1": "08:00am UTC",
-    "5-1": "0.1 contract",
-    "6-0": "Method of Exercise",
-    "6-1": "Cash Settled in USDC",
-    "7-0": "Contract Expirations",
-    "7-1": "Daily, Weekly, Monthly, and Quarterly"
-  },
-  "cols": 2,
-  "rows": 8
-}
-[/block]
+## Contract Specifications
+
+<Table align={["left","left"]}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: "left" }}>
+
+      </th>
+
+      <th style={{ textAlign: "left" }}>
+
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        Contract Type
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        ETH Call and Put Options
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        Underlying Asset
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Aevo ETH Index
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        Settlement Asset
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        USDC
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        Tick Size
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        $0.05
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        Expiration Date
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        08:00am UTC
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        Minimum Order Size
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        0.1 contract
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        Method of Exercise
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Cash Settled in USDC
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ textAlign: "left" }}>
+        Contract Expirations
+      </td>
+
+      <td style={{ textAlign: "left" }}>
+        Daily, Weekly, Monthly, and Quarterly
+      </td>
+    </tr>
+  </tbody>
+</Table>
