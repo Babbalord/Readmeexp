@@ -3,3 +3,4 @@
 - publish-create-order
 - publish-edit-order
 - publish-cancel-order
+- publish-cancel-all-orders
