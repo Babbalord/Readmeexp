@@ -19,24 +19,35 @@ next:
 ---
 <span class="ws-small-font">**REQUEST**</span>
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "",
-    "0-0": "**op** <span class=\"ws-data-type ws-small-font\">string</span>  <span class=\"ws-required-tag ws-small-font\">required</span>  \nOperation code allowed values: `subscribe` `unsubscribe`",
-    "1-0": "**data** <span class=\"ws-data-type ws-small-font\">array of strings</span>  <span class=\"ws-required-tag ws-small-font\">required</span>  \nChannel name in the format `ticker:ASSET:INSTRUMENT_TYPE` or `ticker:INSTRUMENT_NAME`.  \nEg. `ticker:ETH:OPTION` or `ticker:ETH-31MAR23-1350-C`."
-  },
-  "cols": 1,
-  "rows": 2,
-  "align": [
-    "left"
-  ]
-}
-[/block]
+<Table align={["left"]}>
+  <thead>
+    <tr>
+      <th>
 
+      </th>
+    </tr>
+  </thead>
 
-- `ASSET` allowed values: `ETH`
-- `INSTRUMENT_TYPE` allowed values : `OPTION` `PERPETUAL` 
+  <tbody>
+    <tr>
+      <td>
+        * \*op\*\* <span class="ws-data-type ws-small-font">string</span>  <span class="ws-required-tag ws-small-font">required</span>
+          Operation code allowed values: `subscribe` `unsubscribe`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*data\*\* <span class="ws-data-type ws-small-font">array of strings</span>  <span class="ws-required-tag ws-small-font">required</span>\
+          Channel name in the format `ticker:ASSET:INSTRUMENT_TYPE` or `ticker:INSTRUMENT_NAME`.\
+          Eg. `ticker:ETH:OPTION` or `ticker:ETH-31MAR23-1350-C`.
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
+* `ASSET` allowed values: `ETH`
+* `INSTRUMENT_TYPE` allowed values : `OPTION` `PERPETUAL` 
 
 <details>
 <summary>Example</summary>
@@ -53,22 +64,61 @@ next:
 
 <span class="ws-small-font">**RESPONSE**</span>
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "",
-    "0-0": "**channel** <span class=\"ws-data-type ws-small-font\">string</span>  <span class=\"ws-required-tag ws-small-font\">required</span>  \nChannel name in the format `ticker:ASSET:INSTRUMENT_TYPE` or `ticker:INSTRUMENT_NAME`.  \nEg. `ticker:ETH:OPTION` or `ticker:ETH-31MAR23-1350-C`.",
-    "1-0": "<span class=\"ws-small-font\">data.</span>**timestamp** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nUpdate timestamp in UNIX timestamp in nanoseconds. Eg. `1680249600000000000`",
-    "2-0": "<span class=\"ws-small-font\">data.</span>**tickers** <span class=\"ws-data-type ws-small-font\">array of objects</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nTicker information.  \n<div style=\"height: 10px\"></div><table><tr><td class=\"child-header\">**TICKER OBJECT**</td></tr><tr><td></span>**instrument_id** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nInstrument ID number. Eg. `12`</td></tr><tr><td>**instrument_name** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nInstrument name. Eg.` ETH-24DEC22-1250-C`</td></tr><tr><td>**instrument_type** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nType of instrument. Allowed values: `OPTION` `PERPETUAL`</td></tr>  \n<tr><td>**funding_rate** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">optional</span>  \nPrevious epoch's funding rate. Can be positive or negative number. E.g. `-0.002`</td></tr>  \n<tr><td>**mark** <span class=\"ws-data-type ws-small-font\">object</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nMark price details in `price` object format.  \n<div style=\"height: 10px\"></div><table><tr><td class=\"child-header\">**PRICE LEVEL OBJECT**</td></tr><tr><td>**price** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nPrice in USD. </td></tr><tr><td>**delta** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nOption's Delta. </td></tr><tr><td>**theta** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nOption's Theta. </td></tr><tr><td>**gamma** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nOption's Rho. </td></tr><tr><td>**rho** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nOption's Rho. </td></tr><tr><td>**vega** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nOption's Vega. </td></tr><tr><td>**iv** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nImplied volatility. </td></tr><tr><td>**amount** <span class=\"ws-data-type ws-small-font\">string</span>  \nAmount of contracts. </td></tr></table><tr><td>**bid** <span class=\"ws-data-type ws-small-font\">object</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nTop bid details in `ticker` object format.  \n<div style=\"height: 10px\"></div><table><tr><td class=\"child-header\">**PRICE LEVEL OBJECT**</td></tr></table></td></tr><tr><td>**ask** <span class=\"ws-data-type ws-small-font\">object</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nTop ask details in `ticker` object format.  \n<div style=\"height: 10px\"></div><table><tr><td class=\"child-header\">**PRICE LEVEL OBJECT**</td></tr></table></td></tr></table>"
-  },
-  "cols": 1,
-  "rows": 3,
-  "align": [
-    "left"
-  ]
-}
-[/block]
+<Table align={["left"]}>
+  <thead>
+    <tr>
+      <th>
 
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        * \*channel\*\* <span class="ws-data-type ws-small-font">string</span>  <span class="ws-required-tag ws-small-font">required</span>
+          Channel name in the format `ticker:ASSET:INSTRUMENT_TYPE` or `ticker:INSTRUMENT_NAME`.
+          Eg. `ticker:ETH:OPTION` or `ticker:ETH-31MAR23-1350-C`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**timestamp** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Update timestamp in UNIX timestamp in nanoseconds. Eg. `1680249600000000000`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**tickers** <span class="ws-data-type ws-small-font">array of objects</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Ticker information.  
+
+        <div style="height: 10px"></div><table><tr><td class="child-header">**TICKER OBJECT**</td></tr><tr><td></span>**instrument_id** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Instrument ID number. Eg. `12`</td></tr><tr><td>**instrument_name** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Instrument name. Eg.` ETH-24DEC22-1250-C`</td></tr><tr><td>**instrument_type** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Type of instrument. Allowed values: `OPTION` `PERPETUAL`</td></tr>  
+        <tr><td>**funding_rate** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">optional</span>  
+        Previous epoch's funding rate. Can be positive or negative number. E.g. `-0.002`</td></tr>  
+        <tr><td>**mark** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Mark price details in `price` object format.  
+        <div style="height: 10px"></div><table><tr><td class="child-header">**PRICE LEVEL OBJECT**</td></tr><tr><td>**price** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Price in USD. </td></tr><tr><td>**delta** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Option's Delta. </td></tr><tr><td>**theta** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Option's Theta. </td></tr><tr><td>**gamma** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Option's Rho. </td></tr><tr><td>**rho** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Option's Rho. </td></tr><tr><td>**vega** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Option's Vega. </td></tr><tr><td>**iv** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Implied volatility. </td></tr><tr><td>**amount** <span class="ws-data-type ws-small-font">string</span>  
+        Amount of contracts. </td></tr></table><tr><td>**bid** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Top bid details in `ticker` object format.  
+        <div style="height: 10px"></div><table><tr><td class="child-header">**PRICE LEVEL OBJECT**</td></tr></table></td></tr><tr><td>**ask** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>  
+        Top ask details in `ticker` object format.  
+        <div style="height: 10px"></div><table><tr><td class="child-header">**PRICE LEVEL OBJECT**</td></tr></table></td></tr></table>
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 <details>
 <summary>Example</summary>
