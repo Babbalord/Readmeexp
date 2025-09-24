@@ -11,5 +11,6 @@ next:
   description: ''
 ---
 **Websocket API Endpoints:**
-* Mainnet: wss://ws.aevo.xyz
-* Testnet: wss://ws-testnet.aevo.xyz
+
+* Mainnet: wss\://ws.aevo.xyz
+* Testnet: wss\://ws-testnet.aevo.xyz
