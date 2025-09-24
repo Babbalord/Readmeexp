@@ -2,3 +2,4 @@
 - get-status
 - publish-create-order
 - publish-edit-order
+- publish-cancel-order
