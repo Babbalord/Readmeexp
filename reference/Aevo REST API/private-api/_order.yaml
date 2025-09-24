@@ -32,3 +32,4 @@
 - getorders
 - postorders
 - deleteordersorderid
+- getordersorderid
