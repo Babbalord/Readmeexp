@@ -19,16 +19,33 @@ next:
   description: ''
 ---
 <span class="ws-small-font">**REQUEST**</span>
-[block:parameters]
-{
-  "data": {
-    "1-0": "**data** <span class=\"ws-data-type ws-small-font\">array of strings</span>  <span class=\"ws-required-tag ws-small-font\">required</span>\nChannel name in the format `orderbook:SYMBOL`. Eg. `orderbook:ETH-31MAR23-1350-C`",
-    "0-0": "**op** <span class=\"ws-data-type ws-small-font\">string</span>  <span class=\"ws-required-tag ws-small-font\">required</span>\nOperation code allowed values: `subscribe` `unsubscribe`"
-  },
-  "cols": 1,
-  "rows": 2
-}
-[/block]
+
+<Table align={["left"]}>
+  <thead>
+    <tr>
+      <th>
+
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        * \*op\*\* <span class="ws-data-type ws-small-font">string</span>  <span class="ws-required-tag ws-small-font">required</span>
+          Operation code allowed values: `subscribe` `unsubscribe`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*data\*\* <span class="ws-data-type ws-small-font">array of strings</span>  <span class="ws-required-tag ws-small-font">required</span>\
+          Channel name in the format `orderbook:SYMBOL`. Eg. `orderbook:ETH-31MAR23-1350-C`
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
 <details>
 <summary>Example</summary>
 
@@ -43,22 +60,75 @@ next:
 <br>
 
 <span class="ws-small-font">**RESPONSE**</span>
-[block:parameters]
-{
-  "data": {
-    "0-0": "**channel** <span class=\"ws-data-type ws-small-font\">string</span>  <span class=\"ws-required-tag ws-small-font\">required</span>\nChannel name in the format `orderbook:INSTRUMENT_NAME`. Eg. `orderbook:ETH-31MAR23-1350-C`",
-    "7-0": "<span class=\"ws-small-font\">data.</span>**checksum** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>\nPayload checksum. Eg. `1321749405`",
-    "6-0": "<span class=\"ws-small-font\">data.</span>**last_updated** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>\nLast updated timestamp in UNIX timestamp in nanoseconds. Eg. `1680249600000000000`",
-    "5-0": "<span class=\"ws-small-font\">data.</span>**asks** <span class=\"ws-data-type ws-small-font\">array of arrays</span> <span class=\"ws-required-tag ws-small-font\">required</span>\nArray of 2 elements, price in USD, and contract amount, respectively. Eg.`[[\"1\", \"10\"]]`",
-    "4-0": "<span class=\"ws-small-font\">data.</span>**bids** <span class=\"ws-data-type ws-small-font\">array of arrays</span> <span class=\"ws-required-tag ws-small-font\">required</span>\nArray of 2 elements, price in USD, and contract amount, respectively. Eg.`[[\"1\", \"10\"]]`",
-    "3-0": "<span class=\"ws-small-font\">data.</span>**instrument_name** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>\nInstrument symbol. Eg. ` ETH-24DEC22-1250-C`",
-    "2-0": "<span class=\"ws-small-font\">data.</span>**instrument_id** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>\nInstrument ID number. Eg. `12`",
-    "1-0": "<span class=\"ws-small-font\">data.</span>**type** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>\nType of orderbook message. Allowed values: `snapshot` `update`"
-  },
-  "cols": 1,
-  "rows": 8
-}
-[/block]
+
+<Table align={["left"]}>
+  <thead>
+    <tr>
+      <th>
+
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        * \*channel\*\* <span class="ws-data-type ws-small-font">string</span>  <span class="ws-required-tag ws-small-font">required</span>
+          Channel name in the format `orderbook:INSTRUMENT_NAME`. Eg. `orderbook:ETH-31MAR23-1350-C`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**type** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Type of orderbook message. Allowed values: `snapshot` `update`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**instrument\_id** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Instrument ID number. Eg. `12`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**instrument\_name** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Instrument symbol. Eg. ` ETH-24DEC22-1250-C`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**bids** <span class="ws-data-type ws-small-font">array of arrays</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Array of 2 elements, price in USD, and contract amount, respectively. Eg.`[["1", "10"]]`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**asks** <span class="ws-data-type ws-small-font">array of arrays</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Array of 2 elements, price in USD, and contract amount, respectively. Eg.`[["1", "10"]]`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**last\_updated** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Last updated timestamp in UNIX timestamp in nanoseconds. Eg. `1680249600000000000`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**checksum** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Payload checksum. Eg. `1321749405`
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
 <details>
 <summary>Example</summary>
 
@@ -89,10 +159,7 @@ next:
 
 </details>
 <br>
-[block:callout]
-{
-  "type": "info",
-  "body": "Bid or ask contract amount can be 0. This indicates that the price level has been removed from the orderbook.",
-  "title": "Note!"
-}
-[/block]
+
+> 📘 Note!
+>
+> Bid or ask contract amount can be 0. This indicates that the price level has been removed from the orderbook.
