@@ -16,53 +16,87 @@ metadata:
 next:
   description: ''
 ---
-<span class="ws-small-font">**REQUEST**</span>
-[block:parameters]
-{
-  "data": {
-    "0-0": "**id** <span class=\"ws-data-type ws-small-font\">integer</span> \nRequest ID, an arbitrary integer to link requests with responses. Eg. `1`",
-    "1-0": "**op** <span class=\"ws-data-type ws-small-font\">string</span>  <span class=\"ws-required-tag ws-small-font\">required</span>\nOperation code: `channels`"
-  },
-  "cols": 1,
-  "rows": 2
-}
-[/block]
-<details>
-<summary>Example</summary>
+<span className="ws-small-font">**REQUEST**</span>
 
-```json
-{
-	"id": 1,
-	"op": "channels", 
-}
-```
+<Table align={["left"]}>
+  <thead>
+    <tr>
+      <th>
+
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        * \*id\*\* <span className="ws-data-type ws-small-font">integer</span>
+          Request ID, an arbitrary integer to link requests with responses. Eg. `1`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*op\*\* <span className="ws-data-type ws-small-font">string</span>  <span className="ws-required-tag ws-small-font">required</span>
+          Operation code: `channels`
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
+<details>
+  <summary>Example</summary>
+
+  ```json
+  {
+    "id": 1,
+    "op": "channels", 
+  }
+  ```
 
 </details>
-<br>
+<br />
 
-<span class="ws-small-font">**RESPONSE**</span>
-[block:parameters]
-{
-  "data": {
-    "1-0": "**data** <span class=\"ws-data-type ws-small-font\">array of strings</span>  <span class=\"ws-required-tag ws-small-font\">required</span>\nArray of available channels to subscribe to. Eg. `orderbook:ETH-27JAN23-1050-P`",
-    "0-0": "**id** <span class=\"ws-data-type ws-small-font\">integer</span> \nResponse ID, an arbitrary integer to link requests with responses. Eg. `1`"
-  },
-  "cols": 1,
-  "rows": 2
-}
-[/block]
+<span className="ws-small-font">**RESPONSE**</span>
+
+<Table align={["left"]}>
+  <thead>
+    <tr>
+      <th>
+
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        * \*id\*\* <span className="ws-data-type ws-small-font">integer</span>
+          Response ID, an arbitrary integer to link requests with responses. Eg. `1`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*data\*\* <span className="ws-data-type ws-small-font">array of strings</span>  <span className="ws-required-tag ws-small-font">required</span>
+          Array of available channels to subscribe to. Eg. `orderbook:ETH-27JAN23-1050-P`
+      </td>
+    </tr>
+  </tbody>
+</Table>
+
 <details>
-<summary>Example</summary>
+  <summary>Example</summary>
 
-```json
-{
+  ```json
+  {
     "id": 1,
     "data": [
       "orderbook:ETH-27JAN23-1050-P",
       "orderbook:ETH-13JAN23-850-P"
     ]
-}
-```
+  }
+  ```
 
 </details>
-<br>
+<br />
