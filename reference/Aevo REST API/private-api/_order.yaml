@@ -34,3 +34,4 @@
 - deleteordersorderid
 - getordersorderid
 - postordersorderid
+- deleteordersall
