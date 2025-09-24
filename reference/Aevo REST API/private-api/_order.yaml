@@ -13,3 +13,4 @@
 - deleteordersall
 - getorderhistory
 - gettradehistory
+- gettransactionhistory
