@@ -18,23 +18,34 @@ next:
 ---
 <span class="ws-small-font">**REQUEST**</span>
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "",
-    "0-0": "**id** <span class=\"ws-data-type ws-small-font\">integer</span>  \nRequest ID, an arbitrary integer to link requests with responses. Eg. `1`",
-    "1-0": "**op** <span class=\"ws-data-type ws-small-font\">string</span>  <span class=\"ws-required-tag ws-small-font\">required</span>  \nOperation code: `status`"
-  },
-  "cols": 1,
-  "rows": 2,
-  "align": [
-    "left"
-  ]
-}
-[/block]
+<Table align={["left"]}>
+  <thead>
+    <tr>
+      <th>
+
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        * \*id\*\* <span class="ws-data-type ws-small-font">integer</span>
+          Request ID, an arbitrary integer to link requests with responses. Eg. `1`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*op\*\* <span class="ws-data-type ws-small-font">string</span>  <span class="ws-required-tag ws-small-font">required</span>
+          Operation code: `status`
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 <details>
-<summary>Example</summary>
+  <summary>Example</summary>
 
 ```json
 {
@@ -44,28 +55,45 @@ next:
 ```
 
 </details>
-<br>
+<br />
 
 <span class="ws-small-font">**RESPONSE**</span>
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "",
-    "0-0": "**id** <span class=\"ws-data-type ws-small-font\">integer</span>  \nResponse ID, an arbitrary integer to link requests with responses. Eg. `1`",
-    "1-0": "<span class=\"ws-small-font\">data.</span>**account** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nAccount's Ethereum address.. Eg. `0xE9b3a48d15BE316A8e34FAd53fFDFDddf0C3D24b`",
-    "2-0": "<span class=\"ws-small-font\">data.</span>**subscriptions** <span class=\"ws-data-type ws-small-font\">array of strings</span>  <span class=\"ws-required-tag ws-small-font\">required</span>  \nArray of available channels to subscribe to. Eg. `orderbook:ETH-27JAN23-1050-P`"
-  },
-  "cols": 1,
-  "rows": 3,
-  "align": [
-    "left"
-  ]
-}
-[/block]
+<Table align={["left"]}>
+  <thead>
+    <tr>
+      <th>
+
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        * \*id\*\* <span class="ws-data-type ws-small-font">integer</span>
+          Response ID, an arbitrary integer to link requests with responses. Eg. `1`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**account** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
+        Account's Ethereum address.. Eg. `0xE9b3a48d15BE316A8e34FAd53fFDFDddf0C3D24b`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**subscriptions** <span class="ws-data-type ws-small-font">array of strings</span>  <span class="ws-required-tag ws-small-font">required</span>
+        Array of available channels to subscribe to. Eg. `orderbook:ETH-27JAN23-1050-P`
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 <details>
-<summary>Example</summary>
+  <summary>Example</summary>
 
 ```json
 {
@@ -78,4 +106,4 @@ next:
 ```
 
 </details>
-<br>
+<br />
