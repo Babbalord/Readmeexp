@@ -9,3 +9,4 @@
 - getpositions
 - getaccountcancelondisconnect
 - postaccountcancelondisconnect
+- postaccountportfoliomargin
