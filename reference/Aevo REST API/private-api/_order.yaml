@@ -17,3 +17,4 @@
 - getaccountemailverified
 - getaccountaccumulatedfundings
 - postaccountupdatemargin
+- postaccountmargintype
