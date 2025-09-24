@@ -37,3 +37,4 @@
 - deleteordersall
 - getorderhistory
 - getorderhistorystops
+- gettradehistory
