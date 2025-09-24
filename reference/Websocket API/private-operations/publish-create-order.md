@@ -17,31 +17,108 @@ next:
 ---
 <span class="ws-small-font">**REQUEST**</span>
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "",
-    "0-0": "**id** <span class=\"ws-data-type ws-small-font\">integer</span>  \nRequest ID, an arbitrary integer to link requests with responses. Eg. `1`",
-    "1-0": "**op** <span class=\"ws-data-type ws-small-font\">string</span>  <span class=\"ws-required-tag ws-small-font\">required</span>  \nOperation code: `create_order`",
-    "2-0": "<span class=\"ws-small-font\">data.</span>**instrument** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nInstrument ID number. Eg. `12`",
-    "3-0": "<span class=\"ws-small-font\">data.</span>**maker** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nAccount's Ethereum address.. Eg. `0xE9b3a48d15BE316A8e34FAd53fFDFDddf0C3D24b`",
-    "4-0": "<span class=\"ws-small-font\">data.</span>**is_buy** <span class=\"ws-data-type ws-small-font\">boolean</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nTrue for long order, false for short order. Eg. `12`",
-    "5-0": "<span class=\"ws-small-font\">data.</span>**amount** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nNumber of contracts. In 6 decimals fixed number. Eg. `1000000`",
-    "6-0": "<span class=\"ws-small-font\">data.</span>**limit_price** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nOrder limit price. In 6 decimals fixed number. Eg. `1000000`",
-    "7-0": "<span class=\"ws-small-font\">data.</span>**salt** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nA randomly generated number to guarantee transaction uniqueness. Eg. `12345678`",
-    "8-0": "<span class=\"ws-small-font\">data.</span>**timestamp** <span class=\"ws-data-type ws-small-font\">string</span>  \nTimestamp used in order signing in UNIX timestamp in seconds.. Eg. `1680249600`",
-    "9-0": "<span class=\"ws-small-font\">data.</span>**signature** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nHash of order payload signature signed by the account.",
-    "10-0": "<span class=\"ws-small-font\">data.</span>**post_only** <span class=\"ws-data-type ws-small-font\">boolean</span>  \nFlag to indicate that the order is a maker order, or is immediately rejected if it is a taker order.",
-    "11-0": "<span class=\"ws-small-font\">data.</span>**time_in_force** <span class=\"ws-data-type ws-small-font\">string</span>  \nCan be set to GTC or IOC (GTC is set by default)",
-    "12-0": "<span class=\"ws-small-font\">data.</span>**mmp** <span class=\"ws-data-type ws-small-font\">boolean</span>  \nFlag to include the order into MMP (false by default)"
-  },
-  "cols": 1,
-  "rows": 13,
-  "align": [
-    "left"
-  ]
-}
-[/block]
+<Table align={["left"]}>
+  <thead>
+    <tr>
+      <th>
+
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        * \*id\*\* <span class="ws-data-type ws-small-font">integer</span>
+          Request ID, an arbitrary integer to link requests with responses. Eg. `1`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        * \*op\*\* <span class="ws-data-type ws-small-font">string</span>  <span class="ws-required-tag ws-small-font">required</span>\
+          Operation code: `create_order`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**instrument** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Instrument ID number. Eg. `12`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**maker** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Account's Ethereum address.. Eg. `0xE9b3a48d15BE316A8e34FAd53fFDFDddf0C3D24b`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**is\_buy** <span class="ws-data-type ws-small-font">boolean</span> <span class="ws-required-tag ws-small-font">required</span>\
+        True for long order, false for short order. Eg. `12`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**amount** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Number of contracts. In 6 decimals fixed number. Eg. `1000000`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**limit\_price** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Order limit price. In 6 decimals fixed number. Eg. `1000000`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**salt** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        A randomly generated number to guarantee transaction uniqueness. Eg. `12345678`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**timestamp** <span class="ws-data-type ws-small-font">string</span>\
+        Timestamp used in order signing in UNIX timestamp in seconds.. Eg. `1680249600`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**signature** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Hash of order payload signature signed by the account.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**post\_only** <span class="ws-data-type ws-small-font">boolean</span>\
+        Flag to indicate that the order is a maker order, or is immediately rejected if it is a taker order.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**time\_in\_force** <span class="ws-data-type ws-small-font">string</span>\
+        Can be set to GTC or IOC (GTC is set by default)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**mmp** <span class="ws-data-type ws-small-font">boolean</span>\
+        Flag to include the order into MMP (false by default)
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 <details>
 <summary>Example</summary>
@@ -67,38 +144,157 @@ next:
 
 <span class="ws-small-font">**RESPONSE**</span>
 
-[block:parameters]
-{
-  "data": {
-    "h-0": "",
-    "0-0": "**id** <span class=\"ws-data-type ws-small-font\">integer</span>  \nResponse ID, an arbitrary integer to link requests with responses. Eg. `1`",
-    "1-0": "<span class=\"ws-small-font\">data.</span>**order_id** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nOrder ID is the hash of the order payload. Eg. `0x4c43e0ab72a4edb72dfe4b129148899815d816837b9a7e22d964b884834639f8`",
-    "2-0": "<span class=\"ws-small-font\">data.</span>**account** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nAccount's Ethereum address. Eg. `0xE9b3a48d15BE316A8e34FAd53fFDFDddf0C3D24b`",
-    "3-0": "<span class=\"ws-small-font\">data.</span>**instrument_id** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nInstrument ID number. Eg. `12`",
-    "4-0": "<span class=\"ws-small-font\">data.</span>**instrument_name** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nInstrument name. Eg. `ETH-24DEC22-1250-C`",
-    "5-0": "<span class=\"ws-small-font\">data.</span>**instrument_type** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nType of instrument. Allowed values: `OPTION` `PERPETUAL`",
-    "6-0": "<span class=\"ws-small-font\">data.</span>**expiry** <span class=\"ws-data-type ws-small-font\">string</span>  \nOption expiry in UNIX timestamp in nanoseconds. Eg. `1680249600000000000`",
-    "7-0": "<span class=\"ws-small-font\">data.</span>**strike** <span class=\"ws-data-type ws-small-font\">string</span>  \nOption strike price. Eg. `2500`",
-    "8-0": "<span class=\"ws-small-font\">data.</span>**option_type** <span class=\"ws-data-type ws-small-font\">string</span>  \nType of option contract. Allowed values: `call` `put`",
-    "9-0": "<span class=\"ws-small-font\">data.</span>**order_type** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nOrder type. Allowed values: `limit` `market`",
-    "10-0": "<span class=\"ws-small-font\">data.</span>**order_status** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nOrder status. Allowed values: `opened` `cancelled` `partial` `filled`",
-    "11-0": "<span class=\"ws-small-font\">data.</span>**side** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nTrade side. Allowed values: `buy` `sell`",
-    "12-0": "<span class=\"ws-small-font\">data.</span>**amount** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nAmount of contracts. Eg. `12.23`",
-    "13-0": "<span class=\"ws-small-font\">data.</span>**price** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nPrice in USD. Eg. `12.23`",
-    "14-0": "<span class=\"ws-small-font\">data.</span>**filled** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nAmount filled. Eg. `10.4`",
-    "15-0": "<span class=\"ws-small-font\">data.</span>**initial_margin** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nMargin required to keep an open order. Eg. `12.23`",
-    "16-0": "<span class=\"ws-small-font\">data.</span>**avg_price** <span class=\"ws-data-type ws-small-font\">string</span>  \nAverage execution price in USD. Eg. `12.23`",
-    "17-0": "<span class=\"ws-small-font\">data.</span>**created_timestamp** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nCreated timestamp in UNIX timestamp in nanoseconds. Eg. `1680249600000000000`",
-    "18-0": "<span class=\"ws-small-font\">data.</span>**timestamp** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nResponse timestamp in UNIX timestamp in nanoseconds. Eg. `1680249600000000000`",
-    "19-0": "<span class=\"ws-small-font\">data.</span>**system_type** <span class=\"ws-data-type ws-small-font\">string</span> <span class=\"ws-required-tag ws-small-font\">required</span>  \nSystem type where the order is created. Orders created via websocket will default to `API`."
-  },
-  "cols": 1,
-  "rows": 20,
-  "align": [
-    "left"
-  ]
-}
-[/block]
+<Table align={["left"]}>
+  <thead>
+    <tr>
+      <th>
+
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        * \*id\*\* <span class="ws-data-type ws-small-font">integer</span>
+          Response ID, an arbitrary integer to link requests with responses. Eg. `1`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**order\_id** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Order ID is the hash of the order payload. Eg. `0x4c43e0ab72a4edb72dfe4b129148899815d816837b9a7e22d964b884834639f8`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**account** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Account's Ethereum address. Eg. `0xE9b3a48d15BE316A8e34FAd53fFDFDddf0C3D24b`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**instrument\_id** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Instrument ID number. Eg. `12`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**instrument\_name** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Instrument name. Eg. `ETH-24DEC22-1250-C`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**instrument\_type** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Type of instrument. Allowed values: `OPTION` `PERPETUAL`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**expiry** <span class="ws-data-type ws-small-font">string</span>\
+        Option expiry in UNIX timestamp in nanoseconds. Eg. `1680249600000000000`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**strike** <span class="ws-data-type ws-small-font">string</span>\
+        Option strike price. Eg. `2500`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**option\_type** <span class="ws-data-type ws-small-font">string</span>\
+        Type of option contract. Allowed values: `call` `put`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**order\_type** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Order type. Allowed values: `limit` `market`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**order\_status** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Order status. Allowed values: `opened` `cancelled` `partial` `filled`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**side** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Trade side. Allowed values: `buy` `sell`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**amount** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Amount of contracts. Eg. `12.23`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**price** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Price in USD. Eg. `12.23`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**filled** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Amount filled. Eg. `10.4`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**initial\_margin** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Margin required to keep an open order. Eg. `12.23`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**avg\_price** <span class="ws-data-type ws-small-font">string</span>\
+        Average execution price in USD. Eg. `12.23`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**created\_timestamp** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Created timestamp in UNIX timestamp in nanoseconds. Eg. `1680249600000000000`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**timestamp** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        Response timestamp in UNIX timestamp in nanoseconds. Eg. `1680249600000000000`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <span class="ws-small-font">data.</span>**system\_type** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>\
+        System type where the order is created. Orders created via websocket will default to `API`.
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 <details>
 <summary>Example</summary>
