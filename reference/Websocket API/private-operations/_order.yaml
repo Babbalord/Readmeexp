@@ -6,3 +6,4 @@
 - publish-cancel-all-orders
 - publish-create-rfq
 - publish-cancel-rfq
+- publish-create-quote-rfq
