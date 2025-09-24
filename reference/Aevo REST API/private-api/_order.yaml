@@ -30,3 +30,4 @@
 - getordersorderid
 - postordersorderid
 - deleteordersall
+- getorderhistory
