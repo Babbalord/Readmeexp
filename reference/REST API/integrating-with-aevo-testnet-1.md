@@ -14,13 +14,13 @@ Aevo's testnet can be accessed at [testnet.aevo.xyz](https://testnet.aevo.xyz/)
 
 The testnet endpoints can be found at:
 
-Testnet REST API: https://api-testnet.aevo.xyz
+Testnet REST API: [https://api-testnet.aevo.xyz](https://api-testnet.aevo.xyz)
 
-Public testnet websocket endpoint: wss://ws.aevo.xyz
+Public testnet websocket endpoint: wss\://ws.aevo.xyz
 
-Authenticated testnet websocket endpoint: wss://ws-auth.aevo.xyz
+Authenticated testnet websocket endpoint: wss\://ws-auth.aevo.xyz
 
-The Python SDK can be found in https://github.com/aevoxyz/aevo-sdk. Request access if you are not added to the repository.
+The Python SDK can be found in [https://github.com/aevoxyz/aevo-sdk](https://github.com/aevoxyz/aevo-sdk). Request access if you are not added to the repository.
 
 # 1. Adding the network to your wallet
 
@@ -28,44 +28,28 @@ First, add the Testnet L1 network to the wallet. You can follow this guide for [
 
 Below are the network details:
 
-Chain ID: 9461
-HTTP RPC: [https://testnet-evmos-l1.constellationchain.xyz](https://testnet-evmos-l1.constellationchain.xyz/)
+Chain ID: 9461\
+HTTP RPC: [https://testnet-evmos-l1.constellationchain.xyz](https://testnet-evmos-l1.constellationchain.xyz/)\
 Block Explorer: [https://l1-testnet.constellationexplorer.xyz/](https://l1-testnet.constellationexplorer.xyz/)
 
----
+***
 
 # 2. Enable Trading for wallet
 
 Go to [Aevo Testnet](https://testnet.aevo.xyz/). If you need a password to access the site, please reach out to the Ribbon team.
 
-
 Once you have access to the site, connect your wallet. The button can be found on the top right.
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/2ca2f08-Screenshot_2022-10-18_at_2.21.49_AM.png",
-        "Screenshot 2022-10-18 at 2.21.49 AM.png",
-        3280,
-        1922,
-        "#000000"
-      ],
-      "sizing": "smart"
-    }
-  ]
-}
-[/block]
+
+<Image title="Screenshot 2022-10-18 at 2.21.49 AM.png" alt={3280} width="smart" src="https://files.readme.io/2ca2f08-Screenshot_2022-10-18_at_2.21.49_AM.png" />
+
 You are able to connect your wallets such as Metamask, Wallet Connect and Coinbase Wallet.
 
 <img src="https://files.readme.io/ae1b68d-Screenshot_2022-10-18_at_2.21.59_AM.png" alt="Wallet options" width="400"/>
-[block:callout]
-{
-  "type": "info",
-  "body": "You will not be able to enable trading if you are connected to the wrong network.",
-  "title": "Make sure that you are connected to the Aevo Testnet network"
-}
-[/block]
+
+> 📘 Make sure that you are connected to the Aevo Testnet network
+>
+> You will not be able to enable trading if you are connected to the wrong network.
+
 Click the 'Sign Message' button. Optionally, you can disable 'Remember Me' which only generates a temporary session key for trading.
 
 <img src="https://files.readme.io/80fc21e-Screenshot_2022-10-18_at_2.22.09_AM.png" alt="Sign message" width="400"/>
@@ -80,7 +64,7 @@ Finally, you will be able to deposit USDC from the network! If you do not have t
 
 <img src="https://files.readme.io/fe8bdfe-Screenshot_2022-10-18_at_2.23.45_AM.png" alt="Deposit USDC" width="400"/>
 
----
+***
 
 # 3. Getting an API key
 
