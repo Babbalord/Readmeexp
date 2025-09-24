@@ -14,8 +14,6 @@ The Cancel on Disconnect feature can be enabled for an account using the [POST /
 
 When enabled, CoD automatically cancels all orders that are made with a websocket connection that is closed. This means if an account has multiple websocket connections, and only 1 connection is closed, only the orders that are created from the closed connection are cancelled.
 
-
-
 Below is an example of how CoD works:
 
 1. Account enables Cancel on Disconnect.
