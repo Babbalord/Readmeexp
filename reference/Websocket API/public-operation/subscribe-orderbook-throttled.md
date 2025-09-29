@@ -46,7 +46,7 @@ next:
   </tbody>
 </Table>
 
-<details>
+<details/>
   <summary>Example</summary>
 
 ```json 100ms
@@ -131,7 +131,7 @@ next:
   </tbody>
 </Table>
 
-<details>
+<details/>
   <summary>Example</summary>
 
 ```json
