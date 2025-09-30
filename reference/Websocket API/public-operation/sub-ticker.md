@@ -22,7 +22,7 @@ next:
 <span class="ws-data-type ws-small-font">**Real Time**</span>
 
 <span class="ws-small-font">**REQUEST**</span>
-
+ 
 <Table align={["left"]}>
   <thead>
     <tr>
@@ -53,7 +53,7 @@ next:
 * `ASSET` allowed values: `ETH`
 * `INSTRUMENT_TYPE` allowed values : `OPTION` `PERPETUAL` 
 
-<details>
+`<details>`
 <summary>Example</summary>
 
 ```json
@@ -121,67 +121,74 @@ next:
             <td>**next_funding_rate** <span class="ws-data-type ws-small-font">string</span><br/>Estimated funding rate of the next epoch</td>
           </tr>
           <tr>
-            <td>**mark** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>
-            Mark price details in `price` object format.
-            <div style={{ height: "10px" }}></div>
-            <table>
-              <tr>
-                <td class="child-header">**PRICE LEVEL OBJECT**</td>
-              </tr>
-              <tr>
-                <td>**price** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
-                Price in USD. </td>
-              </tr>
-              <tr>
-                <td>**delta** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
-                Option's Delta. </td>
-              </tr>
-              <tr>
-                <td>**theta** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
-                Option's Theta. </td>
-              </tr>
-              <tr>
-                <td>**gamma** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
-                Option's Rho. </td>
-              </tr>
-              <tr>
-                <td>**rho** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
-                Option's Rho. </td>
-              </tr>
-              <tr>
-                <td>**vega** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
-                Option's Vega. </td>
-              </tr>
-              <tr>
-                <td>**iv** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
-                Implied volatility. </td>
-              </tr>
-              <tr>
-                <td>**amount** <span class="ws-data-type ws-small-font">string</span>
-                Amount of contracts. </td>
-              </tr>
-            </table>
-          </tr>
-          <tr>
-            <td>**bid** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>
-            Top bid details in `ticker` object format.
-            <div style={{ height: "10px" }}></div>
-            <table>
-              <tr>
-                <td class="child-header">**PRICE LEVEL OBJECT**</td>
-              </tr>
-            </table>
+            <td>
+              **mark** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>
+              <br />
+              Mark price details in `price` object format.
+              <div style={{ height: "10px" }}></div>
+              <table>
+                <tr>
+                  <td class="child-header">**PRICE LEVEL OBJECT**</td>
+                </tr>
+                <tr>
+                  <td>**price** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
+                  Price in USD. </td>
+                </tr>
+                <tr>
+                  <td>**delta** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
+                  Option's Delta. </td>
+                </tr>
+                <tr>
+                  <td>**theta** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
+                  Option's Theta. </td>
+                </tr>
+                <tr>
+                  <td>**gamma** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
+                  Option's Rho. </td>
+                </tr>
+                <tr>
+                  <td>**rho** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
+                  Option's Rho. </td>
+                </tr>
+                <tr>
+                  <td>**vega** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
+                  Option's Vega. </td>
+                </tr>
+                <tr>
+                  <td>**iv** <span class="ws-data-type ws-small-font">string</span> <span class="ws-required-tag ws-small-font">required</span>
+                  Implied volatility. </td>
+                </tr>
+                <tr>
+                  <td>**amount** <span class="ws-data-type ws-small-font">string</span>
+                  Amount of contracts. </td>
+                </tr>
+              </table>
             </td>
           </tr>
           <tr>
-            <td>**ask** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>
-            Top ask details in `ticker` object format.
-            <div style={{ height: "10px" }}></div>
-            <table>
-              <tr>
-                <td class="child-header">**PRICE LEVEL OBJECT**</td>
-              </tr>
-            </table>
+            <td>
+              **bid** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>
+              <br />
+              Top bid details in `ticker` object format.
+              <div style={{ height: "10px" }}></div>
+              <table>
+                <tr>
+                  <td class="child-header">**PRICE LEVEL OBJECT**</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              **ask** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>
+              <br />
+              Top ask details in `ticker` object format.
+              <div style={{ height: "10px" }}></div>
+              <table>
+                <tr>
+                  <td class="child-header">**PRICE LEVEL OBJECT**</td>
+                </tr>
+              </table>
             </td>
           </tr>
         </table>
@@ -190,7 +197,7 @@ next:
   </tbody>
 </Table>
 
-<details>
+`<details>`
 <summary>Example</summary>
 
 ```json
