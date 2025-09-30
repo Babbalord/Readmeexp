@@ -18,7 +18,6 @@ metadata:
 next:
   description: ''
 ---
-```mdx
 <span class="ws-small-font">**REQUEST**</span>
 
 <Table align={["left"]}>
@@ -174,4 +173,3 @@ next:
 > 📘 Note!
 >
 > Bid or ask contract amount can be 0. This indicates that the price level has been removed from the orderbook.
-```
