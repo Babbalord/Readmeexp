@@ -16,7 +16,6 @@ metadata:
 next:
   description: ''
 ---
-```mdx
 <span class="ws-small-font">**REQUEST**</span>
 
 <Table align={["left"]}>
@@ -58,7 +57,7 @@ next:
   ```
 
 </details>
-<br>
+<br/>
 
 <span class="ws-small-font">**RESPONSE**</span>
 
@@ -158,5 +157,4 @@ next:
   ```
 
 </details>
-<br>
-```
+<br/>
