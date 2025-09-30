@@ -13,7 +13,7 @@ next:
 There are two methods for authentication:
 
 * Using API key and secret
-* Using signature (HMAC SHA256)<br>
+* Using signature (HMAC SHA256)<br/>
 
 ## Authenticate Using API Key and Secret
 
@@ -26,7 +26,7 @@ To authenticate with this method, the following headers should be sent with the 
 "AEVO-SECRET": [Insert API secret]
 ```
 
-Refer to [API key setup](https://docs.aevo.xyz/reference/api-key-setup-via-ui) to generate your API key and secret.<br>
+Refer to [API key setup](https://docs.aevo.xyz/reference/api-key-setup-via-ui) to generate your API key and secret.<br/>
 
 ## Authenticate Using Signature (HMAC SHA256)
 
@@ -48,7 +48,7 @@ To authenticate with this method, the following headers should be sent with the 
 * `message` is a concatenation of `apiKey,timestamp,httpMethod,path,body` with comma separation.
 * `timestamp` is UNIX timestamp in nanoseconds.
 * `httpMethod` is HTTP method (`GET`, `POST`, `DELETE`). **Must be uppercase**.
-* `apiKey`, `timestamp`, `httpMethod`, `path`, `body` are all required. If the request does not have any `body`, use a blank space for the value of `body`.<br>
+* `apiKey`, `timestamp`, `httpMethod`, `path`, `body` are all required. If the request does not have any `body`, use a blank space for the value of `body`.<br/>
 
 **Example: GET /account**
 
