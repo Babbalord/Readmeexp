@@ -91,7 +91,7 @@ To authenticate with this method, the following fields should be sent with the r
 * `timestamp` is UNIX timestamp in nanoseconds.
 * `ws` is a string constant with the value "ws". *Must be lowercase*.
 * `apiKey`, `timestamp`, `ws`, `op`, `data` are all required. If the request does not have any `data`, use a blank space for the value of `data`. 
-<br>
+<br/>
 
 **Example:**
 
