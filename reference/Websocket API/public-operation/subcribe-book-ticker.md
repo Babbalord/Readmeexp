@@ -52,7 +52,7 @@ next:
 * `ASSET` allowed values: `ETH` & `BTC`
 * `INSTRUMENT_TYPE` allowed values : `OPTION` `PERPETUAL` 
 
-<details>
+<details/>
 <summary>Example</summary>
 
 ```json
@@ -121,25 +121,29 @@ next:
             Type of instrument. Allowed values: `OPTION` `PERPETUAL`</td>
           </tr>
           <tr>
-            <td>**bid** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>
-            Top bid details in `ticker` object format.
-            <div style={{ height: "10px" }}></div>
-            <table>
-              <tr>
-                <td class="child-header">**PRICE LEVEL OBJECT**</td>
-              </tr>
-            </table>
+            <td>
+              **bid** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>
+              <br />
+              Top bid details in `ticker` object format.
+              <div style={{ height: "10px" }}></div>
+              <table>
+                <tr>
+                  <td class="child-header">**PRICE LEVEL OBJECT**</td>
+                </tr>
+              </table>
             </td>
           </tr>
           <tr>
-            <td>**ask** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>
-            Top ask details in `ticker` object format.
-            <div style={{ height: "10px" }}></div>
-            <table>
-              <tr>
-                <td class="child-header">**PRICE LEVEL OBJECT**</td>
-              </tr>
-            </table>
+            <td>
+              **ask** <span class="ws-data-type ws-small-font">object</span> <span class="ws-required-tag ws-small-font">required</span>
+              <br />
+              Top ask details in `ticker` object format.
+              <div style={{ height: "10px" }}></div>
+              <table>
+                <tr>
+                  <td class="child-header">**PRICE LEVEL OBJECT**</td>
+                </tr>
+              </table>
             </td>
           </tr>
         </table>
@@ -148,7 +152,7 @@ next:
   </tbody>
 </Table>
 
-<details>
+<details/>
 <summary>Example</summary>
 
 ```json
