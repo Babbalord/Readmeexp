@@ -55,7 +55,7 @@ next:
   }
   ```
 
-  <br>
+  <br/>
 
   <span class="ws-small-font">**RESPONSE**</span>
 
@@ -179,6 +179,6 @@ next:
     }
     ```
 
-    <br>
+    <br/>
   </details>
 </details>
