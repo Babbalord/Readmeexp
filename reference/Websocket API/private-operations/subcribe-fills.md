@@ -44,7 +44,7 @@ next:
   </tbody>
 </Table>
 
-<details>
+`<details>`
 <summary>Example</summary>
 
 ```json
@@ -54,7 +54,7 @@ next:
 }
 ```
 
-<br>
+<br/>
 
 <span class="ws-small-font">**RESPONSE**</span>
 
@@ -150,7 +150,7 @@ next:
   </tbody>
 </Table>
 
-<details>
+`<details>`
 <summary>Example</summary>
 
 ```json
@@ -177,4 +177,4 @@ next:
 
 ```
 
-<br>
+<br/>
