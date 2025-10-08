@@ -17,7 +17,6 @@ metadata:
 next:
   description: ''
 ---
-```mdx
 <span class="ws-small-font">**REQUEST**</span>
 
 <Table align={["left"]}>
@@ -112,8 +111,10 @@ next:
             Mark price. Eg. `12.23`</td>
           </tr>
           <tr>
-            <td>**greeks** <span class="ws-data-type ws-small-font">object</span> 
-            Options Greeks.
+            <td>
+              **greeks** <span class="ws-data-type ws-small-font">object</span>
+              <br />
+              Options Greeks.
             <div style={{ height: "10px" }}></div>
             <table>
               <tr>
@@ -144,6 +145,7 @@ next:
                 Implied volatility. </td>
               </tr>
             </table>
+            </td>
           </tr>
         </table>
       </td>
