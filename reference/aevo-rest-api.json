@@ -2666,6 +2666,12 @@
         "description": "Margin used. Eg. `12.23`",
         "example": "12.23"
       },
+      "username": {
+        "title": "username",
+        "type": "string",
+        "description": "Account's auto-generated username based on their Ethereum address.",
+        "example": "officially-evolved-terrier"
+      },
       "username_response": {
         "title": "username_response",
         "type": "string",
@@ -8506,6 +8512,137 @@
                 "required": [
                   "account",
                   "email_auth_token"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/username": {
+      "post": {
+        "summary": "POST /account/username",
+        "tags": [
+          "Private API"
+        ],
+        "security": [
+          {
+            "api_key": [],
+            "api_secret": []
+          }
+        ],
+        "operationId": "PostAccountUsername",
+        "description": "Sets the username for your account.",
+        "responses": {
+          "200": {
+            "description": "Whether or not the username was successfully set.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "PostAccountUsername200Response",
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "$ref": "#/components/schemas/success_response"
+                    }
+                  },
+                  "required": [
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_400_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_401_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_429_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_500_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "PostAccountUsernamePayload",
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "$ref": "#/components/schemas/username"
+                  }
+                },
+                "required": [
+                  "username"
                 ]
               }
             }
