@@ -626,6 +626,12 @@
         "description": "Available margin. Eg. `12.23`",
         "example": "12.23"
       },
+      "average_price_response": {
+        "title": "average_price_response",
+        "type": "string",
+        "description": "Volume-weighted average price of executed slices Eg. `3500000000`",
+        "example": "3500000000"
+      },
       "avg_entry_price_response": {
         "title": "avg_entry_price_response",
         "type": "string",
@@ -862,6 +868,12 @@
           "type": "string"
         }
       },
+      "created_time_response": {
+        "title": "created_time_response",
+        "type": "string",
+        "description": "Timestamp when the TWAP order was created Eg. `2025-01-01T00:00:00Z`",
+        "example": "2025-01-01T00:00:00Z"
+      },
       "created_timestamp_response": {
         "title": "created_timestamp_response",
         "type": "string",
@@ -956,6 +968,12 @@
         "type": "integer",
         "description": "Duration of the RFQ block in seconds",
         "example": 30
+      },
+      "duration_seconds_response": {
+        "title": "duration_seconds_response",
+        "type": "string",
+        "description": "Total duration of the TWAP order in seconds Eg. `3600`",
+        "example": "3600"
       },
       "email_address": {
         "title": "email_address",
@@ -1070,6 +1088,18 @@
         "type": "string",
         "description": "The error code for a failed trade Eg. `IOC_ORDER_REJECTED`",
         "example": "IOC_ORDER_REJECTED"
+      },
+      "event_type_response": {
+        "title": "event_type_response",
+        "type": "string",
+        "description": "Type of event that triggered this order history entry Eg. `MATCH_ORDER`",
+        "example": "MATCH_ORDER"
+      },
+      "executed_amount_response": {
+        "title": "executed_amount_response",
+        "type": "string",
+        "description": "Amount executed so far in internal representation (6 decimals) Eg. `5000000`",
+        "example": "5000000"
       },
       "expiry": {
         "title": "expiry",
@@ -1277,6 +1307,12 @@
         "description": "Instrument ID number.",
         "example": 12
       },
+      "instrument_id": {
+        "title": "instrument_id",
+        "type": "integer",
+        "description": "Instrument ID number.",
+        "example": 12
+      },
       "instrument_id_response": {
         "title": "instrument_id_response",
         "type": "string",
@@ -1332,6 +1368,12 @@
         "type": "string",
         "description": "Interval in seconds. A setting for market maker protection (MMP). If set to 0, MMP is disabled. Eg. `30`",
         "example": "30"
+      },
+      "interval_seconds_response": {
+        "title": "interval_seconds_response",
+        "type": "string",
+        "description": "Interval between slices in seconds Eg. `36`",
+        "example": "36"
       },
       "ip_addresses": {
         "title": "ip_addresses",
@@ -1397,6 +1439,12 @@
         "title": "is_referrable_response",
         "type": "boolean",
         "description": "Whether or not the user can be referred by a specific referral-code Eg. `true`",
+        "example": true
+      },
+      "is_twap_response": {
+        "title": "is_twap_response",
+        "type": "boolean",
+        "description": "True if this is a TWAP order Eg. `true`",
         "example": true
       },
       "isolated_margin": {
@@ -2085,6 +2133,12 @@
         "description": "Username of the referrer Eg. `Officially-Evolved-Terrier`",
         "example": "Officially-Evolved-Terrier"
       },
+      "remaining_amount_response": {
+        "title": "remaining_amount_response",
+        "type": "string",
+        "description": "Remaining amount to execute in internal representation (6 decimals) Eg. `5000000`",
+        "example": "5000000"
+      },
       "request_timestamp_response": {
         "title": "request_timestamp_response",
         "type": "string",
@@ -2218,6 +2272,18 @@
         "type": "string",
         "description": "Hash of EIP-712 signature signed by the signing key.",
         "example": "0x4c55895aa6f2dfc2da8189a71a054348ce63abbc1ae27267977e0d9cc6848e91"
+      },
+      "slices_executed_response": {
+        "title": "slices_executed_response",
+        "type": "string",
+        "description": "Number of slices executed so far Eg. `50`",
+        "example": "50"
+      },
+      "slices_total_response": {
+        "title": "slices_total_response",
+        "type": "string",
+        "description": "Total number of slices for the TWAP order Eg. `100`",
+        "example": "100"
       },
       "socket_connector": {
         "title": "socket_connector",
@@ -2450,6 +2516,12 @@
         "description": "Total Tokens Eg. `0x0`",
         "example": "0x0"
       },
+      "total_amount_response": {
+        "title": "total_amount_response",
+        "type": "string",
+        "description": "Total amount to execute in internal representation (6 decimals) Eg. `10000000`",
+        "example": "10000000"
+      },
       "total_boosted_volume_response": {
         "title": "total_boosted_volume_response",
         "type": "string",
@@ -2606,6 +2678,60 @@
         "type": "boolean",
         "description": "Account under MMP if true Eg. `true`",
         "example": true
+      },
+      "twap_avg_price_response": {
+        "title": "twap_avg_price_response",
+        "type": "string",
+        "description": "Volume-weighted average price of executed slices Eg. `3500000000`",
+        "example": "3500000000"
+      },
+      "twap_duration_seconds_response": {
+        "title": "twap_duration_seconds_response",
+        "type": "string",
+        "description": "Total duration of TWAP order in seconds Eg. `3600`",
+        "example": "3600"
+      },
+      "twap_executed_response": {
+        "title": "twap_executed_response",
+        "type": "string",
+        "description": "Amount executed so far for TWAP order (6 decimals) Eg. `5000000`",
+        "example": "5000000"
+      },
+      "twap_interval_seconds_response": {
+        "title": "twap_interval_seconds_response",
+        "type": "string",
+        "description": "Interval between slices in seconds Eg. `36`",
+        "example": "36"
+      },
+      "twap_parent_id_response": {
+        "title": "twap_parent_id_response",
+        "type": "string",
+        "description": "Parent TWAP order ID for child orders Eg. `0x1234567890abcdef`",
+        "example": "0x1234567890abcdef"
+      },
+      "twap_remaining_response": {
+        "title": "twap_remaining_response",
+        "type": "string",
+        "description": "Remaining amount to execute for TWAP order (6 decimals) Eg. `5000000`",
+        "example": "5000000"
+      },
+      "twap_slices_executed_response": {
+        "title": "twap_slices_executed_response",
+        "type": "string",
+        "description": "Number of slices executed for TWAP order Eg. `5`",
+        "example": "5"
+      },
+      "twap_slices_total_response": {
+        "title": "twap_slices_total_response",
+        "type": "string",
+        "description": "Total number of slices for TWAP order Eg. `10`",
+        "example": "10"
+      },
+      "twap_total_amount_response": {
+        "title": "twap_total_amount_response",
+        "type": "string",
+        "description": "Total amount to execute for TWAP order (6 decimals) Eg. `10000000`",
+        "example": "10000000"
       },
       "tx_status_response": {
         "title": "tx_status_response",
@@ -11140,6 +11266,33 @@
                       },
                       "self_trade_prevention": {
                         "$ref": "#/components/schemas/self_trade_prevention_response"
+                      },
+                      "is_twap": {
+                        "$ref": "#/components/schemas/is_twap_response"
+                      },
+                      "twap_total_amount": {
+                        "$ref": "#/components/schemas/twap_total_amount_response"
+                      },
+                      "twap_executed": {
+                        "$ref": "#/components/schemas/twap_executed_response"
+                      },
+                      "twap_remaining": {
+                        "$ref": "#/components/schemas/twap_remaining_response"
+                      },
+                      "twap_slices_total": {
+                        "$ref": "#/components/schemas/twap_slices_total_response"
+                      },
+                      "twap_slices_executed": {
+                        "$ref": "#/components/schemas/twap_slices_executed_response"
+                      },
+                      "twap_duration_seconds": {
+                        "$ref": "#/components/schemas/twap_duration_seconds_response"
+                      },
+                      "twap_interval_seconds": {
+                        "$ref": "#/components/schemas/twap_interval_seconds_response"
+                      },
+                      "twap_avg_price": {
+                        "$ref": "#/components/schemas/twap_avg_price_response"
                       }
                     },
                     "required": [
@@ -11333,6 +11486,33 @@
                     },
                     "self_trade_prevention": {
                       "$ref": "#/components/schemas/self_trade_prevention_response"
+                    },
+                    "is_twap": {
+                      "$ref": "#/components/schemas/is_twap_response"
+                    },
+                    "twap_total_amount": {
+                      "$ref": "#/components/schemas/twap_total_amount_response"
+                    },
+                    "twap_executed": {
+                      "$ref": "#/components/schemas/twap_executed_response"
+                    },
+                    "twap_remaining": {
+                      "$ref": "#/components/schemas/twap_remaining_response"
+                    },
+                    "twap_slices_total": {
+                      "$ref": "#/components/schemas/twap_slices_total_response"
+                    },
+                    "twap_slices_executed": {
+                      "$ref": "#/components/schemas/twap_slices_executed_response"
+                    },
+                    "twap_duration_seconds": {
+                      "$ref": "#/components/schemas/twap_duration_seconds_response"
+                    },
+                    "twap_interval_seconds": {
+                      "$ref": "#/components/schemas/twap_interval_seconds_response"
+                    },
+                    "twap_avg_price": {
+                      "$ref": "#/components/schemas/twap_avg_price_response"
                     }
                   },
                   "required": [
@@ -11738,6 +11918,33 @@
                     },
                     "self_trade_prevention": {
                       "$ref": "#/components/schemas/self_trade_prevention_response"
+                    },
+                    "is_twap": {
+                      "$ref": "#/components/schemas/is_twap_response"
+                    },
+                    "twap_total_amount": {
+                      "$ref": "#/components/schemas/twap_total_amount_response"
+                    },
+                    "twap_executed": {
+                      "$ref": "#/components/schemas/twap_executed_response"
+                    },
+                    "twap_remaining": {
+                      "$ref": "#/components/schemas/twap_remaining_response"
+                    },
+                    "twap_slices_total": {
+                      "$ref": "#/components/schemas/twap_slices_total_response"
+                    },
+                    "twap_slices_executed": {
+                      "$ref": "#/components/schemas/twap_slices_executed_response"
+                    },
+                    "twap_duration_seconds": {
+                      "$ref": "#/components/schemas/twap_duration_seconds_response"
+                    },
+                    "twap_interval_seconds": {
+                      "$ref": "#/components/schemas/twap_interval_seconds_response"
+                    },
+                    "twap_avg_price": {
+                      "$ref": "#/components/schemas/twap_avg_price_response"
                     }
                   },
                   "required": [
@@ -11954,6 +12161,33 @@
                     },
                     "self_trade_prevention": {
                       "$ref": "#/components/schemas/self_trade_prevention_response"
+                    },
+                    "is_twap": {
+                      "$ref": "#/components/schemas/is_twap_response"
+                    },
+                    "twap_total_amount": {
+                      "$ref": "#/components/schemas/twap_total_amount_response"
+                    },
+                    "twap_executed": {
+                      "$ref": "#/components/schemas/twap_executed_response"
+                    },
+                    "twap_remaining": {
+                      "$ref": "#/components/schemas/twap_remaining_response"
+                    },
+                    "twap_slices_total": {
+                      "$ref": "#/components/schemas/twap_slices_total_response"
+                    },
+                    "twap_slices_executed": {
+                      "$ref": "#/components/schemas/twap_slices_executed_response"
+                    },
+                    "twap_duration_seconds": {
+                      "$ref": "#/components/schemas/twap_duration_seconds_response"
+                    },
+                    "twap_interval_seconds": {
+                      "$ref": "#/components/schemas/twap_interval_seconds_response"
+                    },
+                    "twap_avg_price": {
+                      "$ref": "#/components/schemas/twap_avg_price_response"
                     }
                   },
                   "required": [
@@ -16671,6 +16905,33 @@
                     },
                     "self_trade_prevention": {
                       "$ref": "#/components/schemas/self_trade_prevention_response"
+                    },
+                    "is_twap": {
+                      "$ref": "#/components/schemas/is_twap_response"
+                    },
+                    "twap_total_amount": {
+                      "$ref": "#/components/schemas/twap_total_amount_response"
+                    },
+                    "twap_executed": {
+                      "$ref": "#/components/schemas/twap_executed_response"
+                    },
+                    "twap_remaining": {
+                      "$ref": "#/components/schemas/twap_remaining_response"
+                    },
+                    "twap_slices_total": {
+                      "$ref": "#/components/schemas/twap_slices_total_response"
+                    },
+                    "twap_slices_executed": {
+                      "$ref": "#/components/schemas/twap_slices_executed_response"
+                    },
+                    "twap_duration_seconds": {
+                      "$ref": "#/components/schemas/twap_duration_seconds_response"
+                    },
+                    "twap_interval_seconds": {
+                      "$ref": "#/components/schemas/twap_interval_seconds_response"
+                    },
+                    "twap_avg_price": {
+                      "$ref": "#/components/schemas/twap_avg_price_response"
                     }
                   },
                   "required": [
@@ -19442,6 +19703,901 @@
             }
           }
         }
+      }
+    },
+    "/twap-orders": {
+      "get": {
+        "summary": "GET /twap-orders",
+        "tags": [
+          "Private API"
+        ],
+        "security": [
+          {
+            "api_key": [],
+            "api_secret": []
+          }
+        ],
+        "operationId": "GetTwapOrders",
+        "description": "Returns all active TWAP orders for the account.",
+        "responses": {
+          "200": {
+            "description": "List of TWAP orders.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GetTwapOrders200Response",
+                  "type": "object",
+                  "properties": {
+                    "twap_orders": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "order_id": {
+                            "$ref": "#/components/schemas/order_id_response"
+                          },
+                          "account": {
+                            "$ref": "#/components/schemas/account_response"
+                          },
+                          "instrument_id": {
+                            "$ref": "#/components/schemas/instrument_id_response"
+                          },
+                          "instrument_name": {
+                            "$ref": "#/components/schemas/instrument_name_response"
+                          },
+                          "side": {
+                            "$ref": "#/components/schemas/side_response"
+                          },
+                          "total_amount": {
+                            "$ref": "#/components/schemas/total_amount_response"
+                          },
+                          "executed_amount": {
+                            "$ref": "#/components/schemas/executed_amount_response"
+                          },
+                          "remaining_amount": {
+                            "$ref": "#/components/schemas/remaining_amount_response"
+                          },
+                          "slices_total": {
+                            "$ref": "#/components/schemas/slices_total_response"
+                          },
+                          "slices_executed": {
+                            "$ref": "#/components/schemas/slices_executed_response"
+                          },
+                          "status": {
+                            "$ref": "#/components/schemas/status_response"
+                          },
+                          "duration_seconds": {
+                            "$ref": "#/components/schemas/duration_seconds_response"
+                          },
+                          "interval_seconds": {
+                            "$ref": "#/components/schemas/interval_seconds_response"
+                          },
+                          "reduce_only": {
+                            "$ref": "#/components/schemas/reduce_only_response"
+                          },
+                          "created_time": {
+                            "$ref": "#/components/schemas/created_time_response"
+                          },
+                          "average_price": {
+                            "$ref": "#/components/schemas/average_price_response"
+                          }
+                        },
+                        "required": [
+                          "order_id",
+                          "account",
+                          "instrument_id",
+                          "instrument_name",
+                          "side",
+                          "total_amount",
+                          "executed_amount",
+                          "remaining_amount",
+                          "slices_total",
+                          "slices_executed",
+                          "status",
+                          "duration_seconds",
+                          "interval_seconds",
+                          "reduce_only"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_401_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_429_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_500_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /twap-orders",
+        "tags": [
+          "Private API"
+        ],
+        "security": [
+          {
+            "api_key": [],
+            "api_secret": []
+          }
+        ],
+        "operationId": "PostTwapOrders",
+        "description": "Creates a new TWAP (Time-Weighted Average Price) order.",
+        "responses": {
+          "200": {
+            "description": "TWAP order created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "PostTwapOrders200Response",
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "$ref": "#/components/schemas/order_id_response"
+                    },
+                    "account": {
+                      "$ref": "#/components/schemas/account_response"
+                    },
+                    "instrument_id": {
+                      "$ref": "#/components/schemas/instrument_id_response"
+                    },
+                    "instrument_name": {
+                      "$ref": "#/components/schemas/instrument_name_response"
+                    },
+                    "side": {
+                      "$ref": "#/components/schemas/side_response"
+                    },
+                    "total_amount": {
+                      "$ref": "#/components/schemas/total_amount_response"
+                    },
+                    "executed_amount": {
+                      "$ref": "#/components/schemas/executed_amount_response"
+                    },
+                    "remaining_amount": {
+                      "$ref": "#/components/schemas/remaining_amount_response"
+                    },
+                    "slices_total": {
+                      "$ref": "#/components/schemas/slices_total_response"
+                    },
+                    "slices_executed": {
+                      "$ref": "#/components/schemas/slices_executed_response"
+                    },
+                    "status": {
+                      "$ref": "#/components/schemas/status_response"
+                    },
+                    "duration_seconds": {
+                      "$ref": "#/components/schemas/duration_seconds_response"
+                    },
+                    "interval_seconds": {
+                      "$ref": "#/components/schemas/interval_seconds_response"
+                    },
+                    "reduce_only": {
+                      "$ref": "#/components/schemas/reduce_only_response"
+                    },
+                    "created_time": {
+                      "$ref": "#/components/schemas/created_time_response"
+                    },
+                    "average_price": {
+                      "$ref": "#/components/schemas/average_price_response"
+                    }
+                  },
+                  "required": [
+                    "order_id",
+                    "account",
+                    "instrument_id",
+                    "instrument_name",
+                    "side",
+                    "total_amount",
+                    "executed_amount",
+                    "remaining_amount",
+                    "slices_total",
+                    "slices_executed",
+                    "status",
+                    "duration_seconds",
+                    "interval_seconds",
+                    "reduce_only"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_400_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_401_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_429_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_500_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "PostTwapOrdersPayload",
+                "type": "object",
+                "properties": {
+                  "instrument_id": {
+                    "$ref": "#/components/schemas/instrument_id"
+                  },
+                  "is_buy": {
+                    "$ref": "#/components/schemas/is_buy"
+                  },
+                  "amount_float": {
+                    "$ref": "#/components/schemas/amount_float"
+                  },
+                  "duration": {
+                    "$ref": "#/components/schemas/duration"
+                  },
+                  "reduce_only": {
+                    "$ref": "#/components/schemas/reduce_only"
+                  }
+                },
+                "required": [
+                  "instrument_id",
+                  "is_buy",
+                  "amount_float",
+                  "duration"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/twap-orders/{order_id}": {
+      "delete": {
+        "summary": "DELETE /twap-orders/{order_id}",
+        "tags": [
+          "Private API"
+        ],
+        "security": [
+          {
+            "api_key": [],
+            "api_secret": []
+          }
+        ],
+        "operationId": "DeleteTwapOrdersOrderId",
+        "description": "Cancels a TWAP order.",
+        "responses": {
+          "200": {
+            "description": "TWAP order cancelled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "DeleteTwapOrdersOrderId200Response",
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "$ref": "#/components/schemas/order_id_response"
+                    },
+                    "executed_amount": {
+                      "$ref": "#/components/schemas/executed_amount_response"
+                    },
+                    "slices_executed": {
+                      "$ref": "#/components/schemas/slices_executed_response"
+                    }
+                  },
+                  "required": [
+                    "order_id",
+                    "executed_amount",
+                    "slices_executed"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_400_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_401_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_429_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_500_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OrderIdPath"
+          }
+        ]
+      },
+      "get": {
+        "summary": "GET /twap-orders/{order_id}",
+        "tags": [
+          "Private API"
+        ],
+        "security": [
+          {
+            "api_key": [],
+            "api_secret": []
+          }
+        ],
+        "operationId": "GetTwapOrdersOrderId",
+        "description": "Returns a specific TWAP order by ID.",
+        "responses": {
+          "200": {
+            "description": "TWAP order details.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GetTwapOrdersOrderId200Response",
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "$ref": "#/components/schemas/order_id_response"
+                    },
+                    "account": {
+                      "$ref": "#/components/schemas/account_response"
+                    },
+                    "instrument_id": {
+                      "$ref": "#/components/schemas/instrument_id_response"
+                    },
+                    "instrument_name": {
+                      "$ref": "#/components/schemas/instrument_name_response"
+                    },
+                    "side": {
+                      "$ref": "#/components/schemas/side_response"
+                    },
+                    "total_amount": {
+                      "$ref": "#/components/schemas/total_amount_response"
+                    },
+                    "executed_amount": {
+                      "$ref": "#/components/schemas/executed_amount_response"
+                    },
+                    "remaining_amount": {
+                      "$ref": "#/components/schemas/remaining_amount_response"
+                    },
+                    "slices_total": {
+                      "$ref": "#/components/schemas/slices_total_response"
+                    },
+                    "slices_executed": {
+                      "$ref": "#/components/schemas/slices_executed_response"
+                    },
+                    "status": {
+                      "$ref": "#/components/schemas/status_response"
+                    },
+                    "duration_seconds": {
+                      "$ref": "#/components/schemas/duration_seconds_response"
+                    },
+                    "interval_seconds": {
+                      "$ref": "#/components/schemas/interval_seconds_response"
+                    },
+                    "reduce_only": {
+                      "$ref": "#/components/schemas/reduce_only_response"
+                    },
+                    "created_time": {
+                      "$ref": "#/components/schemas/created_time_response"
+                    },
+                    "average_price": {
+                      "$ref": "#/components/schemas/average_price_response"
+                    }
+                  },
+                  "required": [
+                    "order_id",
+                    "account",
+                    "instrument_id",
+                    "instrument_name",
+                    "side",
+                    "total_amount",
+                    "executed_amount",
+                    "remaining_amount",
+                    "slices_total",
+                    "slices_executed",
+                    "status",
+                    "duration_seconds",
+                    "interval_seconds",
+                    "reduce_only"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_400_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_401_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_429_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_500_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OrderIdPath"
+          }
+        ]
+      }
+    },
+    "/twap-order-history": {
+      "get": {
+        "summary": "GET /twap-order-history",
+        "tags": [
+          "Private API"
+        ],
+        "security": [
+          {
+            "api_key": [],
+            "api_secret": []
+          }
+        ],
+        "operationId": "GetTwapOrderHistory",
+        "description": "Returns TWAP child order execution history for the account.",
+        "responses": {
+          "200": {
+            "description": "TWAP order history.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GetTwapOrderHistory200Response",
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "$ref": "#/components/schemas/count_response"
+                    },
+                    "twap_order_history": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "order_id": {
+                            "$ref": "#/components/schemas/order_id_response"
+                          },
+                          "account": {
+                            "$ref": "#/components/schemas/account_response"
+                          },
+                          "instrument_id": {
+                            "$ref": "#/components/schemas/instrument_id_response"
+                          },
+                          "instrument_name": {
+                            "$ref": "#/components/schemas/instrument_name_response"
+                          },
+                          "instrument_type": {
+                            "$ref": "#/components/schemas/instrument_type_response"
+                          },
+                          "order_type": {
+                            "$ref": "#/components/schemas/order_type_response"
+                          },
+                          "side": {
+                            "$ref": "#/components/schemas/side_response"
+                          },
+                          "amount": {
+                            "$ref": "#/components/schemas/amount_response"
+                          },
+                          "price": {
+                            "$ref": "#/components/schemas/price_response"
+                          },
+                          "avg_price": {
+                            "$ref": "#/components/schemas/avg_price_response"
+                          },
+                          "filled": {
+                            "$ref": "#/components/schemas/filled_response"
+                          },
+                          "error": {
+                            "$ref": "#/components/schemas/error_response"
+                          },
+                          "option_type": {
+                            "$ref": "#/components/schemas/option_type_response"
+                          },
+                          "expiry": {
+                            "$ref": "#/components/schemas/expiry_response"
+                          },
+                          "strike": {
+                            "$ref": "#/components/schemas/strike_response"
+                          },
+                          "order_status": {
+                            "$ref": "#/components/schemas/order_status_response"
+                          },
+                          "event_type": {
+                            "$ref": "#/components/schemas/event_type_response"
+                          },
+                          "stop_type": {
+                            "$ref": "#/components/schemas/stop_type_response"
+                          },
+                          "mark_price": {
+                            "$ref": "#/components/schemas/mark_price_response"
+                          },
+                          "trigger": {
+                            "$ref": "#/components/schemas/trigger_response"
+                          },
+                          "post_only": {
+                            "$ref": "#/components/schemas/post_only_response"
+                          },
+                          "reduce_only": {
+                            "$ref": "#/components/schemas/reduce_only_response"
+                          },
+                          "close_position": {
+                            "$ref": "#/components/schemas/close_position_response"
+                          },
+                          "twap_parent_id": {
+                            "$ref": "#/components/schemas/twap_parent_id_response"
+                          },
+                          "system_type": {
+                            "$ref": "#/components/schemas/system_type_response"
+                          },
+                          "timestamp": {
+                            "$ref": "#/components/schemas/timestamp_response"
+                          },
+                          "created_timestamp": {
+                            "$ref": "#/components/schemas/created_timestamp_response"
+                          }
+                        },
+                        "required": [
+                          "order_id",
+                          "account",
+                          "instrument_id",
+                          "instrument_name",
+                          "instrument_type",
+                          "order_type",
+                          "side",
+                          "amount",
+                          "price",
+                          "filled",
+                          "order_status",
+                          "event_type",
+                          "twap_parent_id",
+                          "timestamp",
+                          "created_timestamp"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "count"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_400_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_401_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_429_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_500_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/StartTimeQueryOptional"
+          },
+          {
+            "$ref": "#/components/parameters/EndTimeQueryOptional"
+          },
+          {
+            "$ref": "#/components/parameters/LimitQueryOptional"
+          },
+          {
+            "$ref": "#/components/parameters/OffsetQueryOptional"
+          }
+        ]
       }
     }
   },

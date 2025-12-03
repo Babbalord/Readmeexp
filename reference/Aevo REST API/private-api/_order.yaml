@@ -70,3 +70,8 @@
 - postotccreaterequest
 - postotcunwind
 - postaccountusername
+- gettwaporders
+- posttwaporders
+- deletetwapordersorderid
+- gettwapordersorderid
+- gettwaporderhistory
