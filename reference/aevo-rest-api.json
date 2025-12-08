@@ -1672,6 +1672,12 @@
         "description": "Flag to include order into MMP.",
         "example": false
       },
+      "multiplier_response": {
+        "title": "multiplier_response",
+        "type": "string",
+        "description": "Volume multiplier for LP NFT distribution Eg. `2`",
+        "example": "2"
+      },
       "name": {
         "title": "name",
         "type": "string",
@@ -2462,6 +2468,12 @@
         "description": "Identifier of a ticker with delimiter to separate base/target, eg. BTC-PERP Eg. `ETH-PERP`",
         "example": "ETH-PERP"
       },
+      "tier_response": {
+        "title": "tier_response",
+        "type": "string",
+        "description": "Volume tier for LP NFT distribution (1-4) Eg. `2`",
+        "example": "2"
+      },
       "time_in_force": {
         "title": "time_in_force",
         "type": "string",
@@ -2827,6 +2839,12 @@
         "type": "string",
         "description": "Start of the week Eg. `1680249600000000000`",
         "example": "1680249600000000000"
+      },
+      "weekly_volume_response": {
+        "title": "weekly_volume_response",
+        "type": "string",
+        "description": "Weekly trading volume in USD Eg. `1234567.89`",
+        "example": "1234567.89"
       },
       "win_rate_response": {
         "title": "win_rate_response",
@@ -10098,6 +10116,135 @@
             "$ref": "#/components/parameters/CampaignNameQueryOptional"
           }
         ]
+      }
+    },
+    "/account/weekly-volume": {
+      "get": {
+        "summary": "GET /account/weekly-volume",
+        "tags": [
+          "Private API"
+        ],
+        "security": [
+          {
+            "api_key": [],
+            "api_secret": []
+          }
+        ],
+        "operationId": "GetAccountWeeklyVolume",
+        "description": "Returns the account's weekly trading volume and multiplier tier for LP NFT distribution.",
+        "responses": {
+          "200": {
+            "description": "Weekly volume and multiplier tier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GetAccountWeeklyVolume200Response",
+                  "type": "object",
+                  "properties": {
+                    "weekly_volume": {
+                      "$ref": "#/components/schemas/weekly_volume_response"
+                    },
+                    "multiplier": {
+                      "$ref": "#/components/schemas/multiplier_response"
+                    },
+                    "tier": {
+                      "$ref": "#/components/schemas/tier_response"
+                    },
+                    "week_start": {
+                      "$ref": "#/components/schemas/week_start_response"
+                    },
+                    "week_end": {
+                      "$ref": "#/components/schemas/week_end_response"
+                    }
+                  },
+                  "required": [
+                    "weekly_volume",
+                    "multiplier",
+                    "tier",
+                    "week_start",
+                    "week_end"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_400_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_401_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_429_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_500_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/account/network-address": {
