@@ -832,6 +832,12 @@
         "description": "If collateral asset is yield bearing Eg. `false`",
         "example": false
       },
+      "combined_multiplier_response": {
+        "title": "combined_multiplier_response",
+        "type": "string",
+        "description": "Combined multiplier (staking + trading) for the epoch Eg. `3`",
+        "example": "3"
+      },
       "contract_price_currency_response": {
         "title": "contract_price_currency_response",
         "type": "string",
@@ -1857,6 +1863,12 @@
         "description": "Pending withdrawals for a yield vault or strategy Eg. `12`",
         "example": "12"
       },
+      "percentage_share_response": {
+        "title": "percentage_share_response",
+        "type": "string",
+        "description": "Percentage share of total rewards for the epoch Eg. `0.05`",
+        "example": "0.05"
+      },
       "performance_fees_response": {
         "title": "performance_fees_response",
         "type": "string",
@@ -2151,6 +2163,12 @@
         "description": "Timestamp of the otc request Eg. `1692861351000000000`",
         "example": "1692861351000000000"
       },
+      "reward_amount_response": {
+        "title": "reward_amount_response",
+        "type": "string",
+        "description": "Reward amount earned for the epoch Eg. `1000`",
+        "example": "1000"
+      },
       "reward_type_response": {
         "title": "reward_type_response",
         "type": "string",
@@ -2315,6 +2333,24 @@
         "description": "Spot price. Eg. `1802.30`",
         "example": "1802.30"
       },
+      "stake_amount_response": {
+        "title": "stake_amount_response",
+        "type": "string",
+        "description": "Amount staked in the epoch Eg. `1000.0`",
+        "example": "1000.0"
+      },
+      "stake_tier_response": {
+        "title": "stake_tier_response",
+        "type": "string",
+        "description": "Stake tier for the epoch Eg. `Tier 1`",
+        "example": "Tier 1"
+      },
+      "stake_value_response": {
+        "title": "stake_value_response",
+        "type": "string",
+        "description": "Total stake value in USD for the epoch Eg. `100000.0`",
+        "example": "100000.0"
+      },
       "staked_amount_response": {
         "title": "staked_amount_response",
         "type": "string",
@@ -2332,6 +2368,12 @@
         "type": "string",
         "description": "Staking emission of $AEVO in an epoch, in $AEVO terms Eg. `593.4`",
         "example": "593.4"
+      },
+      "staking_multiplier_response": {
+        "title": "staking_multiplier_response",
+        "type": "string",
+        "description": "Staking multiplier for the epoch Eg. `1.5`",
+        "example": "1.5"
       },
       "staking_tier_response": {
         "title": "staking_tier_response",
@@ -2667,6 +2709,18 @@
           "funding"
         ]
       },
+      "trading_multiplier_response": {
+        "title": "trading_multiplier_response",
+        "type": "string",
+        "description": "Trading volume multiplier for the epoch Eg. `2`",
+        "example": "2"
+      },
+      "trading_volume_response": {
+        "title": "trading_volume_response",
+        "type": "string",
+        "description": "Trading volume for the epoch Eg. `50000`",
+        "example": "50000"
+      },
       "trailing_volume_response": {
         "title": "trailing_volume_response",
         "type": "string",
@@ -2821,6 +2875,12 @@
         "type": "string",
         "description": "Option's Vega. Eg. `0.23`",
         "example": "0.23"
+      },
+      "vesting_period_response": {
+        "title": "vesting_period_response",
+        "type": "string",
+        "description": "Vesting period in months Eg. `12`",
+        "example": "12"
       },
       "volume_response": {
         "title": "volume_response",
@@ -10380,6 +10440,193 @@
                   "network",
                   "network_address"
                 ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stake": {
+      "get": {
+        "summary": "GET /stake",
+        "tags": [
+          "Private API"
+        ],
+        "security": [
+          {
+            "api_key": [],
+            "api_secret": []
+          }
+        ],
+        "operationId": "GetStake",
+        "description": "Returns the account's weekly trading volume, multiplier tier, and stake history.",
+        "responses": {
+          "200": {
+            "description": "Weekly volume, multiplier tier, and stake history.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GetStake200Response",
+                  "type": "object",
+                  "properties": {
+                    "weekly_volume": {
+                      "$ref": "#/components/schemas/weekly_volume_response"
+                    },
+                    "multiplier": {
+                      "$ref": "#/components/schemas/multiplier_response"
+                    },
+                    "tier": {
+                      "$ref": "#/components/schemas/tier_response"
+                    },
+                    "week_start": {
+                      "$ref": "#/components/schemas/week_start_response"
+                    },
+                    "week_end": {
+                      "$ref": "#/components/schemas/week_end_response"
+                    },
+                    "stake_history": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "account": {
+                            "$ref": "#/components/schemas/account_response"
+                          },
+                          "epoch": {
+                            "$ref": "#/components/schemas/epoch_response"
+                          },
+                          "stake_amount": {
+                            "$ref": "#/components/schemas/stake_amount_response"
+                          },
+                          "stake_tier": {
+                            "$ref": "#/components/schemas/stake_tier_response"
+                          },
+                          "vesting_period": {
+                            "$ref": "#/components/schemas/vesting_period_response"
+                          },
+                          "staking_multiplier": {
+                            "$ref": "#/components/schemas/staking_multiplier_response"
+                          },
+                          "trading_volume": {
+                            "$ref": "#/components/schemas/trading_volume_response"
+                          },
+                          "trading_multiplier": {
+                            "$ref": "#/components/schemas/trading_multiplier_response"
+                          },
+                          "combined_multiplier": {
+                            "$ref": "#/components/schemas/combined_multiplier_response"
+                          },
+                          "stake_value": {
+                            "$ref": "#/components/schemas/stake_value_response"
+                          },
+                          "percentage_share": {
+                            "$ref": "#/components/schemas/percentage_share_response"
+                          },
+                          "reward_amount": {
+                            "$ref": "#/components/schemas/reward_amount_response"
+                          }
+                        },
+                        "required": [
+                          "account",
+                          "epoch",
+                          "stake_amount",
+                          "stake_tier",
+                          "vesting_period",
+                          "staking_multiplier",
+                          "trading_volume",
+                          "trading_multiplier",
+                          "combined_multiplier",
+                          "stake_value",
+                          "percentage_share",
+                          "reward_amount"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "weekly_volume",
+                    "multiplier",
+                    "tier",
+                    "week_start",
+                    "week_end"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_400_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_401_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_429_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_500_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
               }
             }
           }
