@@ -1029,6 +1029,12 @@
         "description": "Enabled if true. Eg. `true`",
         "example": true
       },
+      "end_epoch_response": {
+        "title": "end_epoch_response",
+        "type": "string",
+        "description": "End epoch for LP NFT Eg. `5`",
+        "example": "5"
+      },
       "entry_price_response": {
         "title": "entry_price_response",
         "type": "string",
@@ -1250,8 +1256,8 @@
       "id_response": {
         "title": "id_response",
         "type": "string",
-        "description": "Unique ID of the transaction Eg. `0x4c43e0ab72a4edb72dfe4b129148899815d816837b9a7e22d964b884834639f8`",
-        "example": "0x4c43e0ab72a4edb72dfe4b129148899815d816837b9a7e22d964b884834639f8"
+        "description": "LP NFT token ID Eg. `100`",
+        "example": "100"
       },
       "in_liquidation_response": {
         "title": "in_liquidation_response",
@@ -2380,6 +2386,12 @@
         "type": "string",
         "description": "Staking tier of an account based on the amount of AEVO staked Eg. `Bronze`",
         "example": "Bronze"
+      },
+      "start_epoch_response": {
+        "title": "start_epoch_response",
+        "type": "string",
+        "description": "Start epoch for LP NFT Eg. `1`",
+        "example": "1"
       },
       "status_response": {
         "title": "status_response",
@@ -8982,430 +8994,11 @@
                   "title": "PostAccountUpdateMargin200Response",
                   "type": "object",
                   "properties": {
-                    "success": {
-                      "type": "object",
-                      "properties": {
-                        "instrument_id": {
-                          "$ref": "#/components/schemas/instrument_id_response"
-                        },
-                        "instrument_name": {
-                          "$ref": "#/components/schemas/instrument_name_response"
-                        },
-                        "instrument_type": {
-                          "$ref": "#/components/schemas/instrument_type_response"
-                        },
-                        "option": {
-                          "type": "object",
-                          "properties": {
-                            "strike": {
-                              "$ref": "#/components/schemas/strike_response"
-                            },
-                            "option_type": {
-                              "$ref": "#/components/schemas/option_type_response"
-                            },
-                            "expiry": {
-                              "$ref": "#/components/schemas/expiry_response"
-                            },
-                            "iv": {
-                              "$ref": "#/components/schemas/iv_response"
-                            },
-                            "delta": {
-                              "$ref": "#/components/schemas/delta_response"
-                            },
-                            "theta": {
-                              "$ref": "#/components/schemas/theta_response"
-                            },
-                            "vega": {
-                              "$ref": "#/components/schemas/vega_response"
-                            },
-                            "rho": {
-                              "$ref": "#/components/schemas/rho_response"
-                            },
-                            "gamma": {
-                              "$ref": "#/components/schemas/gamma_response"
-                            }
-                          },
-                          "required": [
-                            "strike",
-                            "option_type",
-                            "expiry",
-                            "iv",
-                            "delta",
-                            "theta",
-                            "vega",
-                            "rho",
-                            "gamma"
-                          ]
-                        },
-                        "iv": {
-                          "$ref": "#/components/schemas/iv_response"
-                        },
-                        "asset": {
-                          "$ref": "#/components/schemas/asset_response"
-                        },
-                        "amount": {
-                          "$ref": "#/components/schemas/amount_response"
-                        },
-                        "side": {
-                          "$ref": "#/components/schemas/side_response"
-                        },
-                        "mark_price": {
-                          "$ref": "#/components/schemas/mark_price_response"
-                        },
-                        "avg_entry_price": {
-                          "$ref": "#/components/schemas/avg_entry_price_response"
-                        },
-                        "unrealized_pnl": {
-                          "$ref": "#/components/schemas/unrealized_pnl_response"
-                        },
-                        "maintenance_margin": {
-                          "$ref": "#/components/schemas/maintenance_margin_response"
-                        },
-                        "margin_type": {
-                          "$ref": "#/components/schemas/margin_type_response"
-                        },
-                        "liquidation_price": {
-                          "$ref": "#/components/schemas/liquidation_price_response"
-                        },
-                        "isolated_margin": {
-                          "$ref": "#/components/schemas/isolated_margin_response"
-                        },
-                        "leverage": {
-                          "$ref": "#/components/schemas/leverage_response"
-                        },
-                        "adl_rank": {
-                          "$ref": "#/components/schemas/adl_rank_response"
-                        },
-                        "closePositionTriggers": {
-                          "type": "object",
-                          "properties": {
-                            "take_profit": {
-                              "type": "object",
-                              "properties": {
-                                "order_id": {
-                                  "$ref": "#/components/schemas/order_id_response"
-                                },
-                                "trigger": {
-                                  "$ref": "#/components/schemas/trigger_response"
-                                },
-                                "order_type": {
-                                  "$ref": "#/components/schemas/order_type_response"
-                                }
-                              },
-                              "required": [
-                                "order_id",
-                                "trigger",
-                                "order_type"
-                              ]
-                            },
-                            "stop_loss": {
-                              "type": "object",
-                              "properties": {
-                                "order_id": {
-                                  "$ref": "#/components/schemas/order_id_response"
-                                },
-                                "trigger": {
-                                  "$ref": "#/components/schemas/trigger_response"
-                                },
-                                "order_type": {
-                                  "$ref": "#/components/schemas/order_type_response"
-                                }
-                              },
-                              "required": [
-                                "order_id",
-                                "trigger",
-                                "order_type"
-                              ]
-                            }
-                          }
-                        },
-                        "partialPositionTriggers": {
-                          "type": "object",
-                          "properties": {
-                            "take_profit": {
-                              "type": "array",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "order_id": {
-                                    "$ref": "#/components/schemas/order_id_response"
-                                  },
-                                  "trigger": {
-                                    "$ref": "#/components/schemas/trigger_response"
-                                  },
-                                  "amount": {
-                                    "$ref": "#/components/schemas/amount_response"
-                                  },
-                                  "limit_price": {
-                                    "$ref": "#/components/schemas/limit_price_response"
-                                  },
-                                  "order_type": {
-                                    "$ref": "#/components/schemas/order_type_response"
-                                  },
-                                  "stop": {
-                                    "$ref": "#/components/schemas/stop_response"
-                                  }
-                                },
-                                "required": [
-                                  "order_id",
-                                  "trigger",
-                                  "amount",
-                                  "limit_price",
-                                  "order_type",
-                                  "stop"
-                                ]
-                              }
-                            },
-                            "stop_loss": {
-                              "type": "array",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "order_id": {
-                                    "$ref": "#/components/schemas/order_id_response"
-                                  },
-                                  "trigger": {
-                                    "$ref": "#/components/schemas/trigger_response"
-                                  },
-                                  "amount": {
-                                    "$ref": "#/components/schemas/amount_response"
-                                  },
-                                  "limit_price": {
-                                    "$ref": "#/components/schemas/limit_price_response"
-                                  },
-                                  "order_type": {
-                                    "$ref": "#/components/schemas/order_type_response"
-                                  },
-                                  "stop": {
-                                    "$ref": "#/components/schemas/stop_response"
-                                  }
-                                },
-                                "required": [
-                                  "order_id",
-                                  "trigger",
-                                  "amount",
-                                  "limit_price",
-                                  "order_type",
-                                  "stop"
-                                ]
-                              }
-                            }
-                          }
-                        }
-                      },
-                      "required": [
-                        "success"
-                      ]
-                    },
                     "position": {
                       "type": "object",
                       "properties": {
-                        "instrument_id": {
-                          "$ref": "#/components/schemas/instrument_id_response"
-                        },
-                        "instrument_name": {
-                          "$ref": "#/components/schemas/instrument_name_response"
-                        },
-                        "instrument_type": {
-                          "$ref": "#/components/schemas/instrument_type_response"
-                        },
-                        "option": {
-                          "type": "object",
-                          "properties": {
-                            "strike": {
-                              "$ref": "#/components/schemas/strike_response"
-                            },
-                            "option_type": {
-                              "$ref": "#/components/schemas/option_type_response"
-                            },
-                            "expiry": {
-                              "$ref": "#/components/schemas/expiry_response"
-                            },
-                            "iv": {
-                              "$ref": "#/components/schemas/iv_response"
-                            },
-                            "delta": {
-                              "$ref": "#/components/schemas/delta_response"
-                            },
-                            "theta": {
-                              "$ref": "#/components/schemas/theta_response"
-                            },
-                            "vega": {
-                              "$ref": "#/components/schemas/vega_response"
-                            },
-                            "rho": {
-                              "$ref": "#/components/schemas/rho_response"
-                            },
-                            "gamma": {
-                              "$ref": "#/components/schemas/gamma_response"
-                            }
-                          },
-                          "required": [
-                            "strike",
-                            "option_type",
-                            "expiry",
-                            "iv",
-                            "delta",
-                            "theta",
-                            "vega",
-                            "rho",
-                            "gamma"
-                          ]
-                        },
-                        "iv": {
-                          "$ref": "#/components/schemas/iv_response"
-                        },
-                        "asset": {
-                          "$ref": "#/components/schemas/asset_response"
-                        },
-                        "amount": {
-                          "$ref": "#/components/schemas/amount_response"
-                        },
-                        "side": {
-                          "$ref": "#/components/schemas/side_response"
-                        },
-                        "mark_price": {
-                          "$ref": "#/components/schemas/mark_price_response"
-                        },
-                        "avg_entry_price": {
-                          "$ref": "#/components/schemas/avg_entry_price_response"
-                        },
-                        "unrealized_pnl": {
-                          "$ref": "#/components/schemas/unrealized_pnl_response"
-                        },
-                        "maintenance_margin": {
-                          "$ref": "#/components/schemas/maintenance_margin_response"
-                        },
-                        "margin_type": {
-                          "$ref": "#/components/schemas/margin_type_response"
-                        },
-                        "liquidation_price": {
-                          "$ref": "#/components/schemas/liquidation_price_response"
-                        },
-                        "isolated_margin": {
-                          "$ref": "#/components/schemas/isolated_margin_response"
-                        },
-                        "leverage": {
-                          "$ref": "#/components/schemas/leverage_response"
-                        },
-                        "adl_rank": {
-                          "$ref": "#/components/schemas/adl_rank_response"
-                        },
-                        "closePositionTriggers": {
-                          "type": "object",
-                          "properties": {
-                            "take_profit": {
-                              "type": "object",
-                              "properties": {
-                                "order_id": {
-                                  "$ref": "#/components/schemas/order_id_response"
-                                },
-                                "trigger": {
-                                  "$ref": "#/components/schemas/trigger_response"
-                                },
-                                "order_type": {
-                                  "$ref": "#/components/schemas/order_type_response"
-                                }
-                              },
-                              "required": [
-                                "order_id",
-                                "trigger",
-                                "order_type"
-                              ]
-                            },
-                            "stop_loss": {
-                              "type": "object",
-                              "properties": {
-                                "order_id": {
-                                  "$ref": "#/components/schemas/order_id_response"
-                                },
-                                "trigger": {
-                                  "$ref": "#/components/schemas/trigger_response"
-                                },
-                                "order_type": {
-                                  "$ref": "#/components/schemas/order_type_response"
-                                }
-                              },
-                              "required": [
-                                "order_id",
-                                "trigger",
-                                "order_type"
-                              ]
-                            }
-                          }
-                        },
-                        "partialPositionTriggers": {
-                          "type": "object",
-                          "properties": {
-                            "take_profit": {
-                              "type": "array",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "order_id": {
-                                    "$ref": "#/components/schemas/order_id_response"
-                                  },
-                                  "trigger": {
-                                    "$ref": "#/components/schemas/trigger_response"
-                                  },
-                                  "amount": {
-                                    "$ref": "#/components/schemas/amount_response"
-                                  },
-                                  "limit_price": {
-                                    "$ref": "#/components/schemas/limit_price_response"
-                                  },
-                                  "order_type": {
-                                    "$ref": "#/components/schemas/order_type_response"
-                                  },
-                                  "stop": {
-                                    "$ref": "#/components/schemas/stop_response"
-                                  }
-                                },
-                                "required": [
-                                  "order_id",
-                                  "trigger",
-                                  "amount",
-                                  "limit_price",
-                                  "order_type",
-                                  "stop"
-                                ]
-                              }
-                            },
-                            "stop_loss": {
-                              "type": "array",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "order_id": {
-                                    "$ref": "#/components/schemas/order_id_response"
-                                  },
-                                  "trigger": {
-                                    "$ref": "#/components/schemas/trigger_response"
-                                  },
-                                  "amount": {
-                                    "$ref": "#/components/schemas/amount_response"
-                                  },
-                                  "limit_price": {
-                                    "$ref": "#/components/schemas/limit_price_response"
-                                  },
-                                  "order_type": {
-                                    "$ref": "#/components/schemas/order_type_response"
-                                  },
-                                  "stop": {
-                                    "$ref": "#/components/schemas/stop_response"
-                                  }
-                                },
-                                "required": [
-                                  "order_id",
-                                  "trigger",
-                                  "amount",
-                                  "limit_price",
-                                  "order_type",
-                                  "stop"
-                                ]
-                              }
-                            }
-                          }
+                        "success": {
+                          "$ref": "#/components/schemas/success_response"
                         }
                       },
                       "required": [
@@ -9420,6 +9013,17 @@
                         "unrealized_pnl",
                         "maintenance_margin",
                         "adl_rank"
+                      ]
+                    },
+                    "success": {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "$ref": "#/components/schemas/success_response"
+                        }
+                      },
+                      "required": [
+                        "success"
                       ]
                     }
                   }
@@ -10459,10 +10063,10 @@
           }
         ],
         "operationId": "GetStake",
-        "description": "Returns the account's weekly trading volume, multiplier tier, and stake history.",
+        "description": "Returns the account's weekly trading volume, multiplier tier, stake history, and LP NFT history.",
         "responses": {
           "200": {
-            "description": "Weekly volume, multiplier tier, and stake history.",
+            "description": "Weekly volume, multiplier tier, stake history, and LP NFT history.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10539,6 +10143,32 @@
                           "stake_value",
                           "percentage_share",
                           "reward_amount"
+                        ]
+                      }
+                    },
+                    "lpnft_history": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "account": {
+                            "$ref": "#/components/schemas/account_response"
+                          },
+                          "start_epoch": {
+                            "$ref": "#/components/schemas/start_epoch_response"
+                          },
+                          "end_epoch": {
+                            "$ref": "#/components/schemas/end_epoch_response"
+                          },
+                          "id": {
+                            "$ref": "#/components/schemas/id_response"
+                          }
+                        },
+                        "required": [
+                          "account",
+                          "start_epoch",
+                          "end_epoch",
+                          "id"
                         ]
                       }
                     }
