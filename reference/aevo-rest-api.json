@@ -2234,6 +2234,12 @@
           "EXPIRE_MAKER"
         ]
       },
+      "send_date_response": {
+        "title": "send_date_response",
+        "type": "string",
+        "description": "Date when LP NFT was sent Eg. `2024-01-15`",
+        "example": "2024-01-15"
+      },
       "send_email_verification_response": {
         "title": "send_email_verification_response",
         "type": "boolean",
@@ -2893,6 +2899,12 @@
         "type": "string",
         "description": "Vesting period in months Eg. `12`",
         "example": "12"
+      },
+      "vesting_weeks_response": {
+        "title": "vesting_weeks_response",
+        "type": "string",
+        "description": "Number of vesting weeks for LP NFT Eg. `4`",
+        "example": "4"
       },
       "volume_response": {
         "title": "volume_response",
@@ -8994,11 +9006,430 @@
                   "title": "PostAccountUpdateMargin200Response",
                   "type": "object",
                   "properties": {
+                    "success": {
+                      "type": "object",
+                      "properties": {
+                        "instrument_id": {
+                          "$ref": "#/components/schemas/instrument_id_response"
+                        },
+                        "instrument_name": {
+                          "$ref": "#/components/schemas/instrument_name_response"
+                        },
+                        "instrument_type": {
+                          "$ref": "#/components/schemas/instrument_type_response"
+                        },
+                        "option": {
+                          "type": "object",
+                          "properties": {
+                            "strike": {
+                              "$ref": "#/components/schemas/strike_response"
+                            },
+                            "option_type": {
+                              "$ref": "#/components/schemas/option_type_response"
+                            },
+                            "expiry": {
+                              "$ref": "#/components/schemas/expiry_response"
+                            },
+                            "iv": {
+                              "$ref": "#/components/schemas/iv_response"
+                            },
+                            "delta": {
+                              "$ref": "#/components/schemas/delta_response"
+                            },
+                            "theta": {
+                              "$ref": "#/components/schemas/theta_response"
+                            },
+                            "vega": {
+                              "$ref": "#/components/schemas/vega_response"
+                            },
+                            "rho": {
+                              "$ref": "#/components/schemas/rho_response"
+                            },
+                            "gamma": {
+                              "$ref": "#/components/schemas/gamma_response"
+                            }
+                          },
+                          "required": [
+                            "strike",
+                            "option_type",
+                            "expiry",
+                            "iv",
+                            "delta",
+                            "theta",
+                            "vega",
+                            "rho",
+                            "gamma"
+                          ]
+                        },
+                        "iv": {
+                          "$ref": "#/components/schemas/iv_response"
+                        },
+                        "asset": {
+                          "$ref": "#/components/schemas/asset_response"
+                        },
+                        "amount": {
+                          "$ref": "#/components/schemas/amount_response"
+                        },
+                        "side": {
+                          "$ref": "#/components/schemas/side_response"
+                        },
+                        "mark_price": {
+                          "$ref": "#/components/schemas/mark_price_response"
+                        },
+                        "avg_entry_price": {
+                          "$ref": "#/components/schemas/avg_entry_price_response"
+                        },
+                        "unrealized_pnl": {
+                          "$ref": "#/components/schemas/unrealized_pnl_response"
+                        },
+                        "maintenance_margin": {
+                          "$ref": "#/components/schemas/maintenance_margin_response"
+                        },
+                        "margin_type": {
+                          "$ref": "#/components/schemas/margin_type_response"
+                        },
+                        "liquidation_price": {
+                          "$ref": "#/components/schemas/liquidation_price_response"
+                        },
+                        "isolated_margin": {
+                          "$ref": "#/components/schemas/isolated_margin_response"
+                        },
+                        "leverage": {
+                          "$ref": "#/components/schemas/leverage_response"
+                        },
+                        "adl_rank": {
+                          "$ref": "#/components/schemas/adl_rank_response"
+                        },
+                        "closePositionTriggers": {
+                          "type": "object",
+                          "properties": {
+                            "take_profit": {
+                              "type": "object",
+                              "properties": {
+                                "order_id": {
+                                  "$ref": "#/components/schemas/order_id_response"
+                                },
+                                "trigger": {
+                                  "$ref": "#/components/schemas/trigger_response"
+                                },
+                                "order_type": {
+                                  "$ref": "#/components/schemas/order_type_response"
+                                }
+                              },
+                              "required": [
+                                "order_id",
+                                "trigger",
+                                "order_type"
+                              ]
+                            },
+                            "stop_loss": {
+                              "type": "object",
+                              "properties": {
+                                "order_id": {
+                                  "$ref": "#/components/schemas/order_id_response"
+                                },
+                                "trigger": {
+                                  "$ref": "#/components/schemas/trigger_response"
+                                },
+                                "order_type": {
+                                  "$ref": "#/components/schemas/order_type_response"
+                                }
+                              },
+                              "required": [
+                                "order_id",
+                                "trigger",
+                                "order_type"
+                              ]
+                            }
+                          }
+                        },
+                        "partialPositionTriggers": {
+                          "type": "object",
+                          "properties": {
+                            "take_profit": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "order_id": {
+                                    "$ref": "#/components/schemas/order_id_response"
+                                  },
+                                  "trigger": {
+                                    "$ref": "#/components/schemas/trigger_response"
+                                  },
+                                  "amount": {
+                                    "$ref": "#/components/schemas/amount_response"
+                                  },
+                                  "limit_price": {
+                                    "$ref": "#/components/schemas/limit_price_response"
+                                  },
+                                  "order_type": {
+                                    "$ref": "#/components/schemas/order_type_response"
+                                  },
+                                  "stop": {
+                                    "$ref": "#/components/schemas/stop_response"
+                                  }
+                                },
+                                "required": [
+                                  "order_id",
+                                  "trigger",
+                                  "amount",
+                                  "limit_price",
+                                  "order_type",
+                                  "stop"
+                                ]
+                              }
+                            },
+                            "stop_loss": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "order_id": {
+                                    "$ref": "#/components/schemas/order_id_response"
+                                  },
+                                  "trigger": {
+                                    "$ref": "#/components/schemas/trigger_response"
+                                  },
+                                  "amount": {
+                                    "$ref": "#/components/schemas/amount_response"
+                                  },
+                                  "limit_price": {
+                                    "$ref": "#/components/schemas/limit_price_response"
+                                  },
+                                  "order_type": {
+                                    "$ref": "#/components/schemas/order_type_response"
+                                  },
+                                  "stop": {
+                                    "$ref": "#/components/schemas/stop_response"
+                                  }
+                                },
+                                "required": [
+                                  "order_id",
+                                  "trigger",
+                                  "amount",
+                                  "limit_price",
+                                  "order_type",
+                                  "stop"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "success"
+                      ]
+                    },
                     "position": {
                       "type": "object",
                       "properties": {
-                        "success": {
-                          "$ref": "#/components/schemas/success_response"
+                        "instrument_id": {
+                          "$ref": "#/components/schemas/instrument_id_response"
+                        },
+                        "instrument_name": {
+                          "$ref": "#/components/schemas/instrument_name_response"
+                        },
+                        "instrument_type": {
+                          "$ref": "#/components/schemas/instrument_type_response"
+                        },
+                        "option": {
+                          "type": "object",
+                          "properties": {
+                            "strike": {
+                              "$ref": "#/components/schemas/strike_response"
+                            },
+                            "option_type": {
+                              "$ref": "#/components/schemas/option_type_response"
+                            },
+                            "expiry": {
+                              "$ref": "#/components/schemas/expiry_response"
+                            },
+                            "iv": {
+                              "$ref": "#/components/schemas/iv_response"
+                            },
+                            "delta": {
+                              "$ref": "#/components/schemas/delta_response"
+                            },
+                            "theta": {
+                              "$ref": "#/components/schemas/theta_response"
+                            },
+                            "vega": {
+                              "$ref": "#/components/schemas/vega_response"
+                            },
+                            "rho": {
+                              "$ref": "#/components/schemas/rho_response"
+                            },
+                            "gamma": {
+                              "$ref": "#/components/schemas/gamma_response"
+                            }
+                          },
+                          "required": [
+                            "strike",
+                            "option_type",
+                            "expiry",
+                            "iv",
+                            "delta",
+                            "theta",
+                            "vega",
+                            "rho",
+                            "gamma"
+                          ]
+                        },
+                        "iv": {
+                          "$ref": "#/components/schemas/iv_response"
+                        },
+                        "asset": {
+                          "$ref": "#/components/schemas/asset_response"
+                        },
+                        "amount": {
+                          "$ref": "#/components/schemas/amount_response"
+                        },
+                        "side": {
+                          "$ref": "#/components/schemas/side_response"
+                        },
+                        "mark_price": {
+                          "$ref": "#/components/schemas/mark_price_response"
+                        },
+                        "avg_entry_price": {
+                          "$ref": "#/components/schemas/avg_entry_price_response"
+                        },
+                        "unrealized_pnl": {
+                          "$ref": "#/components/schemas/unrealized_pnl_response"
+                        },
+                        "maintenance_margin": {
+                          "$ref": "#/components/schemas/maintenance_margin_response"
+                        },
+                        "margin_type": {
+                          "$ref": "#/components/schemas/margin_type_response"
+                        },
+                        "liquidation_price": {
+                          "$ref": "#/components/schemas/liquidation_price_response"
+                        },
+                        "isolated_margin": {
+                          "$ref": "#/components/schemas/isolated_margin_response"
+                        },
+                        "leverage": {
+                          "$ref": "#/components/schemas/leverage_response"
+                        },
+                        "adl_rank": {
+                          "$ref": "#/components/schemas/adl_rank_response"
+                        },
+                        "closePositionTriggers": {
+                          "type": "object",
+                          "properties": {
+                            "take_profit": {
+                              "type": "object",
+                              "properties": {
+                                "order_id": {
+                                  "$ref": "#/components/schemas/order_id_response"
+                                },
+                                "trigger": {
+                                  "$ref": "#/components/schemas/trigger_response"
+                                },
+                                "order_type": {
+                                  "$ref": "#/components/schemas/order_type_response"
+                                }
+                              },
+                              "required": [
+                                "order_id",
+                                "trigger",
+                                "order_type"
+                              ]
+                            },
+                            "stop_loss": {
+                              "type": "object",
+                              "properties": {
+                                "order_id": {
+                                  "$ref": "#/components/schemas/order_id_response"
+                                },
+                                "trigger": {
+                                  "$ref": "#/components/schemas/trigger_response"
+                                },
+                                "order_type": {
+                                  "$ref": "#/components/schemas/order_type_response"
+                                }
+                              },
+                              "required": [
+                                "order_id",
+                                "trigger",
+                                "order_type"
+                              ]
+                            }
+                          }
+                        },
+                        "partialPositionTriggers": {
+                          "type": "object",
+                          "properties": {
+                            "take_profit": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "order_id": {
+                                    "$ref": "#/components/schemas/order_id_response"
+                                  },
+                                  "trigger": {
+                                    "$ref": "#/components/schemas/trigger_response"
+                                  },
+                                  "amount": {
+                                    "$ref": "#/components/schemas/amount_response"
+                                  },
+                                  "limit_price": {
+                                    "$ref": "#/components/schemas/limit_price_response"
+                                  },
+                                  "order_type": {
+                                    "$ref": "#/components/schemas/order_type_response"
+                                  },
+                                  "stop": {
+                                    "$ref": "#/components/schemas/stop_response"
+                                  }
+                                },
+                                "required": [
+                                  "order_id",
+                                  "trigger",
+                                  "amount",
+                                  "limit_price",
+                                  "order_type",
+                                  "stop"
+                                ]
+                              }
+                            },
+                            "stop_loss": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "order_id": {
+                                    "$ref": "#/components/schemas/order_id_response"
+                                  },
+                                  "trigger": {
+                                    "$ref": "#/components/schemas/trigger_response"
+                                  },
+                                  "amount": {
+                                    "$ref": "#/components/schemas/amount_response"
+                                  },
+                                  "limit_price": {
+                                    "$ref": "#/components/schemas/limit_price_response"
+                                  },
+                                  "order_type": {
+                                    "$ref": "#/components/schemas/order_type_response"
+                                  },
+                                  "stop": {
+                                    "$ref": "#/components/schemas/stop_response"
+                                  }
+                                },
+                                "required": [
+                                  "order_id",
+                                  "trigger",
+                                  "amount",
+                                  "limit_price",
+                                  "order_type",
+                                  "stop"
+                                ]
+                              }
+                            }
+                          }
                         }
                       },
                       "required": [
@@ -9013,17 +9444,6 @@
                         "unrealized_pnl",
                         "maintenance_margin",
                         "adl_rank"
-                      ]
-                    },
-                    "success": {
-                      "type": "object",
-                      "properties": {
-                        "success": {
-                          "$ref": "#/components/schemas/success_response"
-                        }
-                      },
-                      "required": [
-                        "success"
                       ]
                     }
                   }
@@ -10160,6 +10580,12 @@
                           "end_epoch": {
                             "$ref": "#/components/schemas/end_epoch_response"
                           },
+                          "vesting_weeks": {
+                            "$ref": "#/components/schemas/vesting_weeks_response"
+                          },
+                          "send_date": {
+                            "$ref": "#/components/schemas/send_date_response"
+                          },
                           "id": {
                             "$ref": "#/components/schemas/id_response"
                           }
@@ -10168,6 +10594,8 @@
                           "account",
                           "start_epoch",
                           "end_epoch",
+                          "vesting_weeks",
+                          "send_date",
                           "id"
                         ]
                       }
@@ -10605,48 +11033,6 @@
                   "title": "GetStrategiesAccount200Response",
                   "type": "object",
                   "properties": {
-                    "strategy_positions": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "strategy_address": {
-                            "$ref": "#/components/schemas/strategy_address_response"
-                          },
-                          "strategy_name": {
-                            "$ref": "#/components/schemas/strategy_name_response"
-                          },
-                          "collateral_asset": {
-                            "$ref": "#/components/schemas/collateral_asset_response"
-                          },
-                          "pending_deposits": {
-                            "$ref": "#/components/schemas/pending_deposits_response"
-                          },
-                          "pending_withdrawals": {
-                            "$ref": "#/components/schemas/pending_withdrawals_response"
-                          },
-                          "shares": {
-                            "$ref": "#/components/schemas/shares_response"
-                          },
-                          "pps": {
-                            "$ref": "#/components/schemas/pps_response"
-                          },
-                          "roi": {
-                            "$ref": "#/components/schemas/roi_response"
-                          }
-                        },
-                        "required": [
-                          "strategy_address",
-                          "strategy_name",
-                          "collateral_asset",
-                          "pending_deposits",
-                          "pending_withdrawals",
-                          "shares",
-                          "pps",
-                          "roi"
-                        ]
-                      }
-                    },
                     "strategy_rewards": {
                       "type": "array",
                       "items": {
@@ -10695,6 +11081,48 @@
                         },
                         "required": [
                           "strategy_address"
+                        ]
+                      }
+                    },
+                    "strategy_positions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "strategy_address": {
+                            "$ref": "#/components/schemas/strategy_address_response"
+                          },
+                          "strategy_name": {
+                            "$ref": "#/components/schemas/strategy_name_response"
+                          },
+                          "collateral_asset": {
+                            "$ref": "#/components/schemas/collateral_asset_response"
+                          },
+                          "pending_deposits": {
+                            "$ref": "#/components/schemas/pending_deposits_response"
+                          },
+                          "pending_withdrawals": {
+                            "$ref": "#/components/schemas/pending_withdrawals_response"
+                          },
+                          "shares": {
+                            "$ref": "#/components/schemas/shares_response"
+                          },
+                          "pps": {
+                            "$ref": "#/components/schemas/pps_response"
+                          },
+                          "roi": {
+                            "$ref": "#/components/schemas/roi_response"
+                          }
+                        },
+                        "required": [
+                          "strategy_address",
+                          "strategy_name",
+                          "collateral_asset",
+                          "pending_deposits",
+                          "pending_withdrawals",
+                          "shares",
+                          "pps",
+                          "roi"
                         ]
                       }
                     }
