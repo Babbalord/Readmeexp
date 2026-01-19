@@ -832,12 +832,6 @@
         "description": "If collateral asset is yield bearing Eg. `false`",
         "example": false
       },
-      "combined_multiplier_response": {
-        "title": "combined_multiplier_response",
-        "type": "string",
-        "description": "Combined multiplier (staking + trading) for the epoch Eg. `3`",
-        "example": "3"
-      },
       "contract_price_currency_response": {
         "title": "contract_price_currency_response",
         "type": "string",
@@ -1869,12 +1863,6 @@
         "description": "Pending withdrawals for a yield vault or strategy Eg. `12`",
         "example": "12"
       },
-      "percentage_share_response": {
-        "title": "percentage_share_response",
-        "type": "string",
-        "description": "Percentage share of total rewards for the epoch Eg. `0.05`",
-        "example": "0.05"
-      },
       "performance_fees_response": {
         "title": "performance_fees_response",
         "type": "string",
@@ -2345,24 +2333,6 @@
         "description": "Spot price. Eg. `1802.30`",
         "example": "1802.30"
       },
-      "stake_amount_response": {
-        "title": "stake_amount_response",
-        "type": "string",
-        "description": "Amount staked in the epoch Eg. `1000.0`",
-        "example": "1000.0"
-      },
-      "stake_tier_response": {
-        "title": "stake_tier_response",
-        "type": "string",
-        "description": "Stake tier for the epoch Eg. `Tier 1`",
-        "example": "Tier 1"
-      },
-      "stake_value_response": {
-        "title": "stake_value_response",
-        "type": "string",
-        "description": "Total stake value in USD for the epoch Eg. `100000.0`",
-        "example": "100000.0"
-      },
       "staked_amount_response": {
         "title": "staked_amount_response",
         "type": "string",
@@ -2380,12 +2350,6 @@
         "type": "string",
         "description": "Staking emission of $AEVO in an epoch, in $AEVO terms Eg. `593.4`",
         "example": "593.4"
-      },
-      "staking_multiplier_response": {
-        "title": "staking_multiplier_response",
-        "type": "string",
-        "description": "Staking multiplier for the epoch Eg. `1.5`",
-        "example": "1.5"
       },
       "staking_tier_response": {
         "title": "staking_tier_response",
@@ -2727,18 +2691,6 @@
           "funding"
         ]
       },
-      "trading_multiplier_response": {
-        "title": "trading_multiplier_response",
-        "type": "string",
-        "description": "Trading volume multiplier for the epoch Eg. `2`",
-        "example": "2"
-      },
-      "trading_volume_response": {
-        "title": "trading_volume_response",
-        "type": "string",
-        "description": "Trading volume for the epoch Eg. `50000`",
-        "example": "50000"
-      },
       "trailing_volume_response": {
         "title": "trailing_volume_response",
         "type": "string",
@@ -2893,12 +2845,6 @@
         "type": "string",
         "description": "Option's Vega. Eg. `0.23`",
         "example": "0.23"
-      },
-      "vesting_period_response": {
-        "title": "vesting_period_response",
-        "type": "string",
-        "description": "Vesting period in months Eg. `12`",
-        "example": "12"
       },
       "vesting_weeks_response": {
         "title": "vesting_weeks_response",
@@ -10519,33 +10465,6 @@
                           "epoch": {
                             "$ref": "#/components/schemas/epoch_response"
                           },
-                          "stake_amount": {
-                            "$ref": "#/components/schemas/stake_amount_response"
-                          },
-                          "stake_tier": {
-                            "$ref": "#/components/schemas/stake_tier_response"
-                          },
-                          "vesting_period": {
-                            "$ref": "#/components/schemas/vesting_period_response"
-                          },
-                          "staking_multiplier": {
-                            "$ref": "#/components/schemas/staking_multiplier_response"
-                          },
-                          "trading_volume": {
-                            "$ref": "#/components/schemas/trading_volume_response"
-                          },
-                          "trading_multiplier": {
-                            "$ref": "#/components/schemas/trading_multiplier_response"
-                          },
-                          "combined_multiplier": {
-                            "$ref": "#/components/schemas/combined_multiplier_response"
-                          },
-                          "stake_value": {
-                            "$ref": "#/components/schemas/stake_value_response"
-                          },
-                          "percentage_share": {
-                            "$ref": "#/components/schemas/percentage_share_response"
-                          },
                           "reward_amount": {
                             "$ref": "#/components/schemas/reward_amount_response"
                           }
@@ -10553,15 +10472,6 @@
                         "required": [
                           "account",
                           "epoch",
-                          "stake_amount",
-                          "stake_tier",
-                          "vesting_period",
-                          "staking_multiplier",
-                          "trading_volume",
-                          "trading_multiplier",
-                          "combined_multiplier",
-                          "stake_value",
-                          "percentage_share",
                           "reward_amount"
                         ]
                       }
@@ -11033,6 +10943,48 @@
                   "title": "GetStrategiesAccount200Response",
                   "type": "object",
                   "properties": {
+                    "strategy_positions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "strategy_address": {
+                            "$ref": "#/components/schemas/strategy_address_response"
+                          },
+                          "strategy_name": {
+                            "$ref": "#/components/schemas/strategy_name_response"
+                          },
+                          "collateral_asset": {
+                            "$ref": "#/components/schemas/collateral_asset_response"
+                          },
+                          "pending_deposits": {
+                            "$ref": "#/components/schemas/pending_deposits_response"
+                          },
+                          "pending_withdrawals": {
+                            "$ref": "#/components/schemas/pending_withdrawals_response"
+                          },
+                          "shares": {
+                            "$ref": "#/components/schemas/shares_response"
+                          },
+                          "pps": {
+                            "$ref": "#/components/schemas/pps_response"
+                          },
+                          "roi": {
+                            "$ref": "#/components/schemas/roi_response"
+                          }
+                        },
+                        "required": [
+                          "strategy_address",
+                          "strategy_name",
+                          "collateral_asset",
+                          "pending_deposits",
+                          "pending_withdrawals",
+                          "shares",
+                          "pps",
+                          "roi"
+                        ]
+                      }
+                    },
                     "strategy_rewards": {
                       "type": "array",
                       "items": {
@@ -11081,48 +11033,6 @@
                         },
                         "required": [
                           "strategy_address"
-                        ]
-                      }
-                    },
-                    "strategy_positions": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "strategy_address": {
-                            "$ref": "#/components/schemas/strategy_address_response"
-                          },
-                          "strategy_name": {
-                            "$ref": "#/components/schemas/strategy_name_response"
-                          },
-                          "collateral_asset": {
-                            "$ref": "#/components/schemas/collateral_asset_response"
-                          },
-                          "pending_deposits": {
-                            "$ref": "#/components/schemas/pending_deposits_response"
-                          },
-                          "pending_withdrawals": {
-                            "$ref": "#/components/schemas/pending_withdrawals_response"
-                          },
-                          "shares": {
-                            "$ref": "#/components/schemas/shares_response"
-                          },
-                          "pps": {
-                            "$ref": "#/components/schemas/pps_response"
-                          },
-                          "roi": {
-                            "$ref": "#/components/schemas/roi_response"
-                          }
-                        },
-                        "required": [
-                          "strategy_address",
-                          "strategy_name",
-                          "collateral_asset",
-                          "pending_deposits",
-                          "pending_withdrawals",
-                          "shares",
-                          "pps",
-                          "roi"
                         ]
                       }
                     }
