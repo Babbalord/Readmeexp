@@ -6950,6 +6950,9 @@
                           "unrealized_pnl": {
                             "$ref": "#/components/schemas/unrealized_pnl_response"
                           },
+                          "initial_margin": {
+                            "$ref": "#/components/schemas/initial_margin_response"
+                          },
                           "maintenance_margin": {
                             "$ref": "#/components/schemas/maintenance_margin_response"
                           },
@@ -7095,6 +7098,7 @@
                           "mark_price",
                           "avg_entry_price",
                           "unrealized_pnl",
+                          "initial_margin",
                           "maintenance_margin",
                           "adl_rank"
                         ]
@@ -7451,6 +7455,9 @@
                           "unrealized_pnl": {
                             "$ref": "#/components/schemas/unrealized_pnl_response"
                           },
+                          "initial_margin": {
+                            "$ref": "#/components/schemas/initial_margin_response"
+                          },
                           "maintenance_margin": {
                             "$ref": "#/components/schemas/maintenance_margin_response"
                           },
@@ -7596,6 +7603,7 @@
                           "mark_price",
                           "avg_entry_price",
                           "unrealized_pnl",
+                          "initial_margin",
                           "maintenance_margin",
                           "adl_rank"
                         ]
@@ -9028,6 +9036,9 @@
                         "unrealized_pnl": {
                           "$ref": "#/components/schemas/unrealized_pnl_response"
                         },
+                        "initial_margin": {
+                          "$ref": "#/components/schemas/initial_margin_response"
+                        },
                         "maintenance_margin": {
                           "$ref": "#/components/schemas/maintenance_margin_response"
                         },
@@ -9243,6 +9254,9 @@
                         "unrealized_pnl": {
                           "$ref": "#/components/schemas/unrealized_pnl_response"
                         },
+                        "initial_margin": {
+                          "$ref": "#/components/schemas/initial_margin_response"
+                        },
                         "maintenance_margin": {
                           "$ref": "#/components/schemas/maintenance_margin_response"
                         },
@@ -9388,6 +9402,7 @@
                         "mark_price",
                         "avg_entry_price",
                         "unrealized_pnl",
+                        "initial_margin",
                         "maintenance_margin",
                         "adl_rank"
                       ]
@@ -18437,6 +18452,9 @@
                           "unrealized_pnl": {
                             "$ref": "#/components/schemas/unrealized_pnl_response"
                           },
+                          "initial_margin": {
+                            "$ref": "#/components/schemas/initial_margin_response"
+                          },
                           "maintenance_margin": {
                             "$ref": "#/components/schemas/maintenance_margin_response"
                           },
@@ -18582,6 +18600,7 @@
                           "mark_price",
                           "avg_entry_price",
                           "unrealized_pnl",
+                          "initial_margin",
                           "maintenance_margin",
                           "adl_rank"
                         ]
