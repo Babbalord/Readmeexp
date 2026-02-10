@@ -674,6 +674,12 @@
         "description": "Symbol/currency code of base pair Eg. `BTC`",
         "example": "BTC"
       },
+      "base_isolated_margin_response": {
+        "title": "base_isolated_margin_response",
+        "type": "string",
+        "description": "Base isolated margin allocated from fills only (excludes manual top-ups). Eg. `10000000`",
+        "example": "10000000"
+      },
       "bids_response": {
         "title": "bids_response",
         "type": "array",
@@ -6965,6 +6971,9 @@
                           "isolated_margin": {
                             "$ref": "#/components/schemas/isolated_margin_response"
                           },
+                          "base_isolated_margin": {
+                            "$ref": "#/components/schemas/base_isolated_margin_response"
+                          },
                           "leverage": {
                             "$ref": "#/components/schemas/leverage_response"
                           },
@@ -7469,6 +7478,9 @@
                           },
                           "isolated_margin": {
                             "$ref": "#/components/schemas/isolated_margin_response"
+                          },
+                          "base_isolated_margin": {
+                            "$ref": "#/components/schemas/base_isolated_margin_response"
                           },
                           "leverage": {
                             "$ref": "#/components/schemas/leverage_response"
@@ -9051,6 +9063,9 @@
                         "isolated_margin": {
                           "$ref": "#/components/schemas/isolated_margin_response"
                         },
+                        "base_isolated_margin": {
+                          "$ref": "#/components/schemas/base_isolated_margin_response"
+                        },
                         "leverage": {
                           "$ref": "#/components/schemas/leverage_response"
                         },
@@ -9268,6 +9283,9 @@
                         },
                         "isolated_margin": {
                           "$ref": "#/components/schemas/isolated_margin_response"
+                        },
+                        "base_isolated_margin": {
+                          "$ref": "#/components/schemas/base_isolated_margin_response"
                         },
                         "leverage": {
                           "$ref": "#/components/schemas/leverage_response"
@@ -18466,6 +18484,9 @@
                           },
                           "isolated_margin": {
                             "$ref": "#/components/schemas/isolated_margin_response"
+                          },
+                          "base_isolated_margin": {
+                            "$ref": "#/components/schemas/base_isolated_margin_response"
                           },
                           "leverage": {
                             "$ref": "#/components/schemas/leverage_response"
