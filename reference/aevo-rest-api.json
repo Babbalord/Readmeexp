@@ -571,6 +571,12 @@
         "description": "Client's API Secret Eg. `0140af7046a63530fc4bd319823d6eee98086ef0d446584b42f68b640b60c457`",
         "example": "0140af7046a63530fc4bd319823d6eee98086ef0d446584b42f68b640b60c457"
       },
+      "apr_response": {
+        "title": "apr_response",
+        "type": "string",
+        "description": "Annual percentage rate for the top staker based on last week's data Eg. `125.5`",
+        "example": "125.5"
+      },
       "apy_response": {
         "title": "apy_response",
         "type": "string",
@@ -10462,10 +10468,10 @@
           }
         ],
         "operationId": "GetStake",
-        "description": "Returns the account's weekly trading volume, multiplier tier, stake history, and LP NFT history.",
+        "description": "Returns the account's weekly trading volume, multiplier tier, stake history, LP NFT history, and top staker APR.",
         "responses": {
           "200": {
-            "description": "Weekly volume, multiplier tier, stake history, and LP NFT history.",
+            "description": "Weekly volume, multiplier tier, stake history, LP NFT history, and top staker APR.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10542,6 +10548,9 @@
                           "id"
                         ]
                       }
+                    },
+                    "apr": {
+                      "$ref": "#/components/schemas/apr_response"
                     }
                   },
                   "required": [
@@ -10549,7 +10558,8 @@
                     "multiplier",
                     "tier",
                     "week_start",
-                    "week_end"
+                    "week_end",
+                    "apr"
                   ]
                 }
               }

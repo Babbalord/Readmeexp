@@ -2,7 +2,7 @@
 title: GET /stake
 excerpt: >-
   Returns the account's weekly trading volume, multiplier tier, stake history,
-  and LP NFT history.
+  LP NFT history, and top staker APR.
 api:
   file: aevo-rest-api.json
   operationId: GetStake
