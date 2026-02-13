@@ -21015,6 +21015,203 @@
           }
         ]
       }
+    },
+    "/batch-orders": {
+      "post": {
+        "summary": "POST /batch-orders",
+        "tags": [
+          "Private API"
+        ],
+        "security": [
+          {
+            "api_key": [],
+            "api_secret": []
+          }
+        ],
+        "operationId": "PostBatchOrders",
+        "description": "Creates a deterministic batch of GTC limit orders. All legs must share account, instrument, side, post_only, and reduce_only.",
+        "responses": {
+          "200": {
+            "description": "Batch order created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "PostBatchOrders200Response",
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "$ref": "#/components/schemas/success_response"
+                    }
+                  },
+                  "required": [
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_400_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_401_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_429_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "GenericErrorResponse",
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/error_500_response"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "PostBatchOrdersPayload",
+                "type": "object",
+                "properties": {
+                  "orders": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "instrument": {
+                          "$ref": "#/components/schemas/instrument"
+                        },
+                        "maker": {
+                          "$ref": "#/components/schemas/maker"
+                        },
+                        "is_buy": {
+                          "$ref": "#/components/schemas/is_buy"
+                        },
+                        "amount": {
+                          "$ref": "#/components/schemas/amount"
+                        },
+                        "limit_price": {
+                          "$ref": "#/components/schemas/limit_price"
+                        },
+                        "salt": {
+                          "$ref": "#/components/schemas/salt"
+                        },
+                        "signature": {
+                          "$ref": "#/components/schemas/signature"
+                        },
+                        "timestamp": {
+                          "$ref": "#/components/schemas/timestamp"
+                        },
+                        "post_only": {
+                          "$ref": "#/components/schemas/post_only"
+                        },
+                        "reduce_only": {
+                          "$ref": "#/components/schemas/reduce_only"
+                        },
+                        "time_in_force": {
+                          "$ref": "#/components/schemas/time_in_force"
+                        },
+                        "mmp": {
+                          "$ref": "#/components/schemas/mmp"
+                        },
+                        "stop": {
+                          "$ref": "#/components/schemas/stop"
+                        },
+                        "trigger": {
+                          "$ref": "#/components/schemas/trigger"
+                        },
+                        "close_position": {
+                          "$ref": "#/components/schemas/close_position"
+                        },
+                        "partial_position": {
+                          "$ref": "#/components/schemas/partial_position"
+                        },
+                        "parent_order_id": {
+                          "$ref": "#/components/schemas/parent_order_id"
+                        },
+                        "self_trade_prevention": {
+                          "$ref": "#/components/schemas/self_trade_prevention"
+                        }
+                      },
+                      "required": [
+                        "instrument",
+                        "maker",
+                        "is_buy",
+                        "amount",
+                        "limit_price",
+                        "salt",
+                        "signature",
+                        "timestamp"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "servers": [
