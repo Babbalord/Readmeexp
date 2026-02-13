@@ -10551,6 +10551,9 @@
                     },
                     "apr": {
                       "$ref": "#/components/schemas/apr_response"
+                    },
+                    "total_volume": {
+                      "$ref": "#/components/schemas/total_volume_response"
                     }
                   },
                   "required": [
@@ -10559,7 +10562,8 @@
                     "tier",
                     "week_start",
                     "week_end",
-                    "apr"
+                    "apr",
+                    "total_volume"
                   ]
                 }
               }
