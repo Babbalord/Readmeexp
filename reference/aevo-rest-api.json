@@ -1307,6 +1307,12 @@
         "description": "Indicative price of the otc request Eg. `1000`",
         "example": "1000"
       },
+      "initial_margin_fraction_response": {
+        "title": "initial_margin_fraction_response",
+        "type": "string",
+        "description": "Initial margin fraction/rate for the instrument (e.g., 0.1 means 10%). Eg. `0.1`",
+        "example": "0.1"
+      },
       "initial_margin_response": {
         "title": "initial_margin_response",
         "type": "string",
@@ -1575,6 +1581,12 @@
           "maker",
           "taker"
         ]
+      },
+      "maintenance_margin_fraction_response": {
+        "title": "maintenance_margin_fraction_response",
+        "type": "string",
+        "description": "Maintenance margin fraction/rate for the instrument (e.g., 0.05 means 5%). Eg. `0.05`",
+        "example": "0.05"
       },
       "maintenance_margin_response": {
         "title": "maintenance_margin_response",
@@ -4428,6 +4440,12 @@
                     "forward_price": {
                       "$ref": "#/components/schemas/forward_price_response"
                     },
+                    "initial_margin_fraction": {
+                      "$ref": "#/components/schemas/initial_margin_fraction_response"
+                    },
+                    "maintenance_margin_fraction": {
+                      "$ref": "#/components/schemas/maintenance_margin_fraction_response"
+                    },
                     "best_bid": {
                       "type": "object",
                       "properties": {
@@ -4532,7 +4550,9 @@
                     "instrument_type",
                     "mark_price",
                     "index_price",
-                    "forward_price"
+                    "forward_price",
+                    "initial_margin_fraction",
+                    "maintenance_margin_fraction"
                   ]
                 }
               }
