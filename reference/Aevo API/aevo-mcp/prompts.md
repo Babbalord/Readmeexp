@@ -8,8 +8,6 @@ hidden: false
 metadata:
   robots: index
 ---
-<br />
-
 ### Market Data
 
 > What's the current price of ETH?
