@@ -7,7 +7,7 @@ metadata:
 ---
 ## 1. Acceptance of Terms
 
-By using the AEVO MCP Server ("the Server"), you agree to these Terms of Service. If you do not agree, do not use the Server.
+By using the AEVO MCP Server , you agree to these Terms of Service. If you do not agree, do not use the Server.
 
 ## 2. Description of Service
 
