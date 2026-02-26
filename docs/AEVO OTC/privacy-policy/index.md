@@ -1,9 +1,9 @@
 ---
 title: Privacy & Policy
 excerpt: >-
-  This Privacy Policy describes how the AEVO MCP Server ("the Server") handles
-  data when you use it to interact with the [AEVO](https://app.aevo.xyz)
-  decentralized derivatives exchange via the Model Context Protocol (MCP).
+  This Privacy Policy describes how the AEVO MCP Server handles data when you
+  use it to interact with the [AEVO](https://app.aevo.xyz) decentralized
+  derivatives exchange via the Model Context Protocol (MCP).
 deprecated: false
 hidden: false
 metadata:
@@ -11,7 +11,7 @@ metadata:
 ---
 ## 1. Introduction
 
-This Privacy Policy describes how the AEVO MCP Server ("the Server") handles data when you use it to interact with the [AEVO](https://app.aevo.xyz) decentralized derivatives exchange via the Model Context Protocol (MCP).
+This Privacy Policy describes how the AEVO MCP Server handles data when you use it to interact with the [AEVO](https://app.aevo.xyz) decentralized derivatives exchange via the Model Context Protocol (MCP).
 
 The Server is open source. You can review the complete source code at [github.com/ribbon-finance/aevo-mcp](https://github.com/ribbon-finance/aevo-mcp).
 
